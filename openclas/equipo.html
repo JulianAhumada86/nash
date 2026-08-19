@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Agentes - Colegio Nash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="nombre-equipo">Cargando Agente...</h1>
+        
+        <!-- DIV DE ESPERA -->
+        <div id="mensaje-espera">
+            <h2>¡Atención Agentes!</h2>
+            <p>Esperando las órdenes de la base central en la pantalla principal...</p>
+        </div>
+
+
+        <!-- ESTACIÓN 1 -->
+        <div id="actividad-1" style="display: none;">
+            <h2 style="color: #00ffcc;">Estación 1: Enseñando a la IA</h2>
+            <p>Inspeccionen las fotos impresas. Encuentren las reales, descubran las letras al dorso y armen el mensaje secreto.</p>
+            
+            <!-- Caja de texto grande para mensajes largos -->
+            <div style="margin-top: 20px; text-align: center;">
+                <textarea id="input-mensaje-secreto" placeholder="Escribí el mensaje secreto aquí..." rows="3" style="padding: 12px; font-size: 1rem; width: 90%; max-width: 500px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; resize: none;"></textarea>
+                <br>
+                <button id="btn-verificar" style="margin-top: 10px; padding: 10px 20px; font-size: 1rem; background: #00ffcc; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Enviar</button>
+                <p id="resultado-secreto" style="margin-top: 10px; font-weight: bold;"></p>
+            </div>
+        </div>
+
+        <!-- ESTACIÓN 2 -->
+        <div id="actividad-2" style="display: none;">
+            <h2 style="color: #ffcc00;">Estación 2: Robot Entrenador (IKO)</h2>
+            <p>El robot IKO está desconfigurado. ¡Los chicos guían a las familias usando los sobres de instrucciones para optimizar el recorrido en la cuadrícula!</p>
+        </div>
+
+        <!-- ESTACIÓN 3 -->
+        <div id="actividad-3" style="display: none;" class="estacion-card">
+            <h2 style="color: #ff3355;">Estación 3: Prompting y Comandos</h2>
+            
+            <p class="instruccion-principal">Esta tarea se realiza en las pantallas de los costados.</p>
+            
+            <div class="bloque-tarea">
+                <p class="subtitulo-tarea"> Con ayuda de la IA🤖 Gemini deberán crear 3 tarjetas IKO para cumplir la siguiente tarea:</p>
+                <p id="tarea-equipo" class="texto-tarea-dinamica">Cargando tarea...</p>
+            </div>
+            
+            <div class="bloque-ayuda">
+                <p>💡 <strong>Ayuda:</strong> Se te descargó un ejemplo de tarjeta para que la IA tenga como referencia.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="equipo.js"></script>
+</body>
+</html>

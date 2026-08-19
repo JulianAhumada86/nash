@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla Tele - Kermesse</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pantalla-tele { display: none; text-align: center; margin-top: 5vh; }
+        #btn-iniciar-audio { padding: 20px 40px; font-size: 1.5rem; background: #dc3545; color: white; border: none; border-radius: 10px; cursor: pointer; margin-top: 30vh; }
+        .cronometro { font-size: 6rem; color: #d9534f; font-weight: bold; margin: 20px 0; }
+        .tabla-estado { margin-top: 30px; font-size: 1.8rem; background: #f8f9fa; padding: 20px; border-radius: 10px; display: inline-block; text-align: left; border: 1px solid #ddd; }
+        .tabla-estado p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div style="text-align: center;">
+        <!-- Botón obligatorio para desbloquear el audio del navegador -->
+        <button id="btn-iniciar-audio">Habilitar Audio y Conectar Tele</button>
+    </div>
+
+    <!-- Introducción -->
+    <div id="pantalla-intro" class="pantalla-tele">
+        <h1>¡Bienvenidos a la Kermesse!</h1>
+        <p>Preparando el evento...</p>
+        
+    </div>
+    
+    <!-- Fase 1 -->
+    <div id="pantalla-fase1" class="pantalla-tele">
+        <h1>FASE 1: MISIÓN EN PROCESO</h1>
+        <div class="cronometro" id="cronometro-fase1">10:00</div>
+        <div class="tabla-estado">
+            <p>🟢 Agentes Verde: <span id="act-verde-f1">...</span> — <span id="estado-verde-f1" class="badge-estado">Incompleto</span></p>
+            <p>🟡 Agentes Amarillo: <span id="act-amarillo-f1">...</span> — <span id="estado-amarillo-f1" class="badge-estado">Incompleto</span></p>
+            <p>🔴 Agentes Rojo: <span id="act-rojo-f1">...</span> — <span id="estado-rojo-f1" class="badge-estado">Incompleto</span></p>
+        </div>
+    </div>
+
+    <!-- Fase 2 -->
+    <div id="pantalla-fase2" class="pantalla-tele">
+        <h1>FASE 2: MISIÓN EN PROCESO</h1>
+        <div class="cronometro" id="cronometro-fase2">10:00</div>
+        <div class="tabla-estado">
+            <p>🟢 Agentes Verde: <span id="act-verde-f2">...</span> — <span id="estado-verde-f2" class="badge-estado">Incompleto</span></p>
+            <p>🟡 Agentes Amarillo: <span id="act-amarillo-f2">...</span> — <span id="estado-amarillo-f2" class="badge-estado">Incompleto</span></p>
+            <p>🔴 Agentes Rojo: <span id="act-rojo-f2">...</span> — <span id="estado-rojo-f2" class="badge-estado">Incompleto</span></p>
+        </div>
+    </div>
+
+    <!-- Fase 3 -->
+    <div id="pantalla-fase3" class="pantalla-tele">
+        <h1>FASE 3: MISIÓN EN PROCESO</h1>
+        <div class="cronometro" id="cronometro-fase3">10:00</div>
+        <div class="tabla-estado">
+            <p>🟢 Agentes Verde: <span id="act-verde-f3">...</span> — <span id="estado-verde-f3" class="badge-estado">Incompleto</span></p>
+            <p>🟡 Agentes Amarillo: <span id="act-amarillo-f3">...</span> — <span id="estado-amarillo-f3" class="badge-estado">Incompleto</span></p>
+            <p>🔴 Agentes Rojo: <span id="act-rojo-f3">...</span> — <span id="estado-rojo-f3" class="badge-estado">Incompleto</span></p>
+        </div>
+    </div>
+    
+    <!-- Final -->
+    <div id="pantalla-final" class="pantalla-tele">
+        <h1>¡FIN DEL JUEGO!</h1>
+        <p>Gracias por participar.</p>
+        <div class="tabla-estado">
+            <p>Verde: <span class="status-verde">Incompleto</span></p>
+            <p>Amarillo: <span class="status-amarillo">Incompleto</span></p>
+            <p>Rojo: <span class="status-rojo">Incompleto</span></p>
+        </div>
+    </div>
+
+    <script type="module" src="tele.js"></script>
+</body>
+</html>

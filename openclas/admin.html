@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kermesse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Panel de Control</h1>
+
+        <div class="equipo-control">
+            <h2>Control Global (Tele y Equipos)</h2>
+            <button onclick="cambiarFase('intro')">Introducción</button>
+            <button onclick="cambiarFase('fase1')">Fase 1</button>
+            <button onclick="cambiarFase('fase2')">Fase 2</button>
+            <button onclick="cambiarFase('fase3')">Fase 3</button>
+            <button onclick="cambiarFase('final')">Final</button>
+        </div>
+    </div>
+    
+    <!-- Script de lógica conectada a Firebase -->
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

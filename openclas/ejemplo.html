@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página principal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #1e1e2f;
+            color: white;
+        }
+
+        .titulo {
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Ventana */
+        .ventana {
+            width: 80%;
+            height: 600px;
+            margin: auto;
+
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Barra superior */
+        .barra {
+            height: 45px;
+            background: #333344;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+
+        .nombre {
+            font-weight: bold;
+        }
+
+        .botones {
+            display: flex;
+            gap: 8px;
+        }
+
+        .boton {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .rojo {
+            background: #ff5f56;
+        }
+
+        .amarillo {
+            background: #ffbd2e;
+        }
+
+        .verde {
+            background: #27c93f;
+        }
+
+        /* Página que está adentro */
+        iframe {
+            width: 100%;
+            height: calc(100% - 45px);
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="titulo">
+        <h1>Mi página principal</h1>
+        <p>Esta página contiene otra página adentro 👇</p>
+    </div>
+
+    <div class="ventana">
+
+        <div class="barra">
+
+            <span class="nombre">
+                Página dentro de la ventana
+            </span>
+
+            <div class="botones">
+                <div class="boton rojo"></div>
+                <div class="boton amarillo"></div>
+                <div class="boton verde"></div>
+            </div>
+
+        </div>
+
+        <iframe src="https://www.creen.ai/es"></iframe>
+
+    </div>
+
+</body>
+</html>
