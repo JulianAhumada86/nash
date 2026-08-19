@@ -64,9 +64,9 @@ function actualizarInterfaz() {
     // Mostrar nombre de la actividad asignada a este equipo
     const actividad = rotacionesTele[idEquipo]?.[claveFase] || `Actividad activa: ${claveFase.toUpperCase()}`;
     if (mensajeFaseP) mensajeFaseP.innerText = `ACTIVIDAD: ${actividad}`;
-
+    if(actividad==="Prompting y Comandos")
     // Habilitar botón de finalizar reto SOLO en Fase 3
-    if (claveFase === 'fase3' && btnCompletar) {
+     {
         btnCompletar.style.display = 'inline-block';
         btnCompletar.disabled = false;
         btnCompletar.innerText = "Completar Reto";
