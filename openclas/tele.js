@@ -45,10 +45,7 @@ const rotacionesTele = {
     "fucsia": { "fase1": "Prompting y Comandos", "fase2": "Enseñando a la IA", "fase3": "Robot Entrenador (IKO)" }
 };
 
-document.getElementById('btn-iniciar-audio')?.addEventListener('click', (e) => {
-    e.target.style.display = 'none';
-    console.log("Audio habilitado en la Tele.");
-});
+
 
 // A. Escuchar la fase global
 const referenciaGlobal = ref(db, `kermesse/estadoGlobal/faseActual`);
