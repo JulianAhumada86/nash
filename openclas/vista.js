@@ -65,8 +65,8 @@ function actualizarInterfaz() {
     const actividad = rotacionesTele[idEquipo]?.[claveFase] || `Actividad activa: ${claveFase.toUpperCase()}`;
     if (mensajeFaseP) mensajeFaseP.innerText = `ACTIVIDAD: ${actividad}`;
 
-    // Habilitar botón de finalizar reto solo en Fase 1 y Fase 2
-    if (['fase1', 'fase2'].includes(claveFase) && btnCompletar) {
+    // Habilitar botón de finalizar reto SOLO en Fase 3
+    if (claveFase === 'fase3' && btnCompletar) {
         btnCompletar.style.display = 'inline-block';
         btnCompletar.disabled = false;
         btnCompletar.innerText = "Completar Reto";
@@ -103,11 +103,11 @@ function descargarImagenEjemplo() {
     document.body.removeChild(a);
 }
 
-// 4. Marcar fase como completada en Realtime Database
+// 4. Marcar fase como completada en Realtime Database (SOLO Fase 3)
 function marcarFaseCompletada() {
     let claveFase = faseActual.startsWith('fase') ? faseActual : `fase${faseActual}`;
     
-    if (['fase1', 'fase2'].includes(claveFase)) {
+    if (claveFase === 'fase3') {
         const refEstado = ref(db, `kermesse/estadoEquipos/${idEquipo}/${claveFase}`);
         
         set(refEstado, "completado")
@@ -135,7 +135,7 @@ onValue(referenciaGlobal, (snapshot) => {
     
     // Verificar si la fase actual ya había sido completada por este equipo previamente
     let claveFase = faseActual.startsWith('fase') ? faseActual : `fase${faseActual}`;
-    if (['fase1', 'fase2'].includes(claveFase)) {
+    if (claveFase === 'fase3') {
         const refEstadoIndividual = ref(db, `kermesse/estadoEquipos/${idEquipo}/${claveFase}`);
         onValue(refEstadoIndividual, (subSnap) => {
             const estadoActual = subSnap.val();
