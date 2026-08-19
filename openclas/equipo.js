@@ -74,7 +74,7 @@ onValue(referenciaGlobal, (snapshot) => {
             divEspera.style.display = 'block';
             divEspera.innerHTML = faseActualGlobal === 'intro' 
                 ? "<h2>¡Prepárense Agentes!</h2><p>Miren la pantalla principal del Colegio Nash.</p>"
-                : "<h2>¡Misión Cumplida!</h2><p>Vuelvan a la base central con sus robots.</p>";
+                : "<h2>¡Completaron los desafios!</h2><p>Vuelvan a la base central con sus robots para la mision final.</p>";
         }
             
     } else if (['fase1', 'fase2', 'fase3', '1', '2', '3'].includes(faseActualGlobal)) {
