@@ -16,11 +16,30 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// Atamos la función a 'window' para que el HTML pueda acceder a ella sin importar el scope del módulo
+// Atamos la función a 'window' para que el HTML pueda acceder a ella
 window.cambiarFase = (fase) => {
-  // Ahora guardamos un estado global, no por equipo
   const referencia = ref(db, `kermesse/estadoGlobal/faseActual`);
   set(referencia, fase)
     .then(() => console.log(`Fase cambiada a: ${fase}`))
-    .catch((error) => console.error("Error:", error));
-}
+    .catch((error) => console.error("Error al cambiar fase:", error));
+
+};
+
+// Función para reiniciar todo el estado del juego
+window.reiniciarJuego = () => {
+  const confirmar = confirm("¿Estás seguro de que querés reiniciar el juego? Se restablecerá la fase a 'intro' y se borrarán las tareas completadas por los equipos.");
+  if (!confirmar) return;
+
+  const refFase = ref(db, `kermesse/estadoGlobal/faseActual`);
+  const refEquipos = ref(db, `kermesse/estadoEquipos`);
+
+  Promise.all([
+    set(refFase, "intro"),
+    set(refEquipos, null) // Limpia el historial de estados de los equipos
+  ])
+    .then(() => {
+      alert("¡Juego reiniciado correctamente!");
+      console.log("Estado global e historial de equipos reiniciados.");
+    })
+    .catch((error) => console.error("Error al reiniciar juego:", error));
+};

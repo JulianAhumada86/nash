@@ -4,36 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mesa de Trabajo - Agentes</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
     <style>
         body {
-            background-color: #0b0f19;
+            background-color: #090412;
             color: #ffffff;
             font-family: 'Courier New', Courier, monospace;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             text-align: center;
             overflow: hidden;
         }
 
         .vista-container {
-            background: rgba(15, 23, 42, 0.95);
-            border: 3px solid #00ffcc;
+            background: rgba(22, 10, 38, 0.95);
+            border: 3px solid #ff007f; /* Borde base fucsia */
             padding: 50px 40px;
             border-radius: 16px;
-            box-shadow: 0 0 35px rgba(0, 255, 204, 0.3);
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.3);
             width: 85%;
             max-width: 700px;
+            transition: all 0.3s ease;
         }
 
-        /* Nombre del equipo con brillo neón */
+        /* Nombre del equipo con brillo neón dinámico */
         #nombre-equipo {
             font-size: 2.8rem;
-            color: #00ffcc;
-            text-shadow: 0 0 10px rgba(0, 255, 204, 0.6);
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
             margin-bottom: 25px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -41,41 +42,96 @@
 
         /* Contenedor del estado de la fase */
         .estado-box {
-            background: rgba(30, 41, 59, 0.8);
-            border: 2px solid #334155;
+            background: rgba(30, 15, 50, 0.85);
+            border: 2px solid #00f3ff;
             padding: 30px 20px;
             border-radius: 12px;
             margin-top: 20px;
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
         }
 
         #mensaje-fase {
             font-size: 1.8rem;
-            color: #ffcc00;
+            color: #00ff66; /* Verde Neón por defecto */
             font-weight: bold;
             line-height: 1.4;
-            text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+            text-shadow: 0 0 12px rgba(0, 255, 102, 0.5);
+            margin: 0;
         }
 
-        /* Indicador secundario de la fase actual */
-        #fase-actual {
-            font-size: 1rem;
-            color: #64748b;
-            margin-top: 15px;
+        /* Botón para marcar el reto como completado */
+        .btn-completar {
+            background-color: #00ff66;
+            color: #090412;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+            transition: all 0.2s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            display: none; /* Se activa mediante vista.js */
+        }
+
+        .btn-completar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.9);
+        }
+
+        .btn-completar:disabled {
+            background-color: #333344;
+            color: #8888aa;
+            border: 1px solid #555577;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Color personalizado dinámico según el equipo */
+        .equipo-verde {
+            border-color: #00ff66 !important;
+            box-shadow: 0 0 35px rgba(0, 255, 102, 0.4) !important;
+        }
+        .equipo-verde #nombre-equipo {
+            color: #00ff66 !important;
+            text-shadow: 0 0 20px rgba(0, 255, 102, 0.8) !important;
+        }
+
+        .equipo-azul {
+            border-color: #00f3ff !important;
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.4) !important;
+        }
+        .equipo-azul #nombre-equipo {
+            color: #00f3ff !important;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.8) !important;
+        }
+
+        .equipo-fucsia {
+            border-color: #ff007f !important;
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.4) !important;
+        }
+        .equipo-fucsia #nombre-equipo {
+            color: #ff007f !important;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.8) !important;
         }
     </style>
 </head>
 <body>
-    <div class="vista-container">
+    <div class="vista-container" id="contenedor-principal">
         <!-- Nombre del equipo dinámico -->
         <h1 id="nombre-equipo">EQUIPO: CARGANDO...</h1>
         
         <!-- Caja central de estados e instrucciones -->
         <div class="estado-box">
             <p id="mensaje-fase">Conectando con la base central...</p>
-
+            <button id="btn-completar" class="btn-completar">MARCAR COMO COMPLETADO</button>
         </div>
     </div>
 

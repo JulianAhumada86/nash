@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Agentes - Colegio Nash</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <div class="container">
@@ -16,30 +16,35 @@
             <p>Esperando las órdenes de la base central en la pantalla principal...</p>
         </div>
 
-
         <!-- ESTACIÓN 1 -->
-        <div id="actividad-1" style="display: none;">
-            <h2 style="color: #00ffcc;">Estación 1: Enseñando a la IA</h2>
-            <p>Inspeccionen las fotos impresas. Encuentren las reales, descubran las letras al dorso y armen el mensaje secreto.</p>
+        <div id="actividad-1" class="estacion-card" style="display: none;">
+            <h2 style="color: #00ff66;">Estación 1: Enseñando a la IA</h2>
+            <p class="instruccion-principal">Inspeccionen las fotos impresas. Encuentren las reales, descubran las letras al dorso y armen el mensaje secreto.</p>
             
-            <!-- Caja de texto grande para mensajes largos -->
             <div style="margin-top: 20px; text-align: center;">
-                <textarea id="input-mensaje-secreto" placeholder="Escribí el mensaje secreto aquí..." rows="3" style="padding: 12px; font-size: 1rem; width: 90%; max-width: 500px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; resize: none;"></textarea>
+                <textarea id="input-mensaje-secreto" placeholder="Escribí el mensaje secreto aquí..." rows="3" style="padding: 12px; font-size: 1rem; width: 90%; max-width: 500px; border-radius: 8px; border: 2px solid #00ff66; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; resize: none;"></textarea>
                 <br>
-                <button id="btn-verificar" style="margin-top: 10px; padding: 10px 20px; font-size: 1rem; background: #00ffcc; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Enviar</button>
-                <p id="resultado-secreto" style="margin-top: 10px; font-weight: bold;"></p>
+                <button id="btn-verificar" style="margin-top: 15px; padding: 12px 24px; font-size: 1.1rem; background: #00ff66; color: #090412; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);">Enviar Mensaje</button>
+                <p id="resultado-secreto" style="margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></p>
             </div>
         </div>
 
         <!-- ESTACIÓN 2 -->
-        <div id="actividad-2" style="display: none;">
-            <h2 style="color: #ffcc00;">Estación 2: Robot Entrenador (IKO)</h2>
-            <p>El robot IKO está desconfigurado. ¡Los chicos guían a las familias usando los sobres de instrucciones para optimizar el recorrido en la cuadrícula!</p>
+        <div id="actividad-2" class="estacion-card" style="display: none;">
+            <h2 style="color: #00d8ff;">Estación 2: Robot Entrenador (IKO)</h2>
+            <p class="instruccion-principal">El robot IKO está desconfigurado. ¡Los chicos guían a las familias usando los sobres de instrucciones para optimizar el recorrido en la cuadrícula y encontrar la clave!</p>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <input id="input-bailar" placeholder="Descubre la clave..." style="padding: 12px; font-size: 1rem; width: 90%; max-width: 300px; border-radius: 8px; border: 2px solid #00d8ff; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; text-align: center;">
+                <br>
+                <button id="btn-bailar" style="margin-top: 15px; padding: 12px 24px; font-size: 1.1rem; background: #00d8ff; color: #090412; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 216, 255, 0.5);">Validar Clave</button>
+                <p id="resultado-bailar" style="margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></p>
+            </div>
         </div>
 
         <!-- ESTACIÓN 3 -->
-        <div id="actividad-3" style="display: none;" class="estacion-card">
-            <h2 style="color: #ff3355;">Estación 3: Prompting y Comandos</h2>
+        <div id="actividad-3" class="estacion-card" style="display: none;">
+            <h2 style="color: #ff007f;">Estación 3: Prompting y Comandos</h2>
             
             <p class="instruccion-principal">Esta tarea se realiza en las pantallas de los costados.</p>
             

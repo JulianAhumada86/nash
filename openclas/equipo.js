@@ -1,8 +1,8 @@
-// 1. Importaciones de Firebase
+// 1. Importaciones de Firebase (se añade 'set')
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-// 2. Tu configuración
+// 2. Configuración
 const firebaseConfig = {
   apiKey: "AIzaSyCGKEwaP2xfGDnRsh3ifF0_semXhom7CQw",
   authDomain: "prueba-ade69.firebaseapp.com",
@@ -14,32 +14,50 @@ const firebaseConfig = {
   measurementId: "G-JWW4H4RYNC"
 };
 
-// 3. Inicializamos DB
+// 3. Inicializar DB
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// 4. Capturamos qué equipo es desde la URL (ej: equipo.html?id=verde)
+// Variable global para rastrear la fase en curso
+let faseActualGlobal = "intro";
+
+// 4. Capturar equipo desde la URL (ej: equipo.html?id=azul)
 const params = new URLSearchParams(window.location.search);
-const idEquipo = params.get('id') || "verde"; // Si no hay parámetro, asume que es el verde
+const idEquipo = (params.get('id') || "verde").toLowerCase();
 
-// Estilizamos el nombre del equipo para la pantalla del celular/tablet
-document.getElementById('nombre-equipo').innerText = `Agentes Equipo: ${idEquipo.toUpperCase()}`;
+const elNombre = document.getElementById('nombre-equipo');
+if (elNombre) {
+    elNombre.innerText = `Agentes Equipo: ${idEquipo.toUpperCase()}`;
+}
 
-// 5. Matriz de rotación actualizada con los colores de los equipos
+// 5. Matriz de rotación (Verde, Azul, Fucsia)
 const rotaciones = {
-    "verde":    { "fase1": 1, "fase2": 2, "fase3": 3, "mision":"Patear un penal" }, 
-    "amarillo": { "fase1": 2, "fase2": 3, "fase3": 1, "mision":"Ordenar la mochila" }, 
-    "rojo":     { "fase1": 3, "fase2": 1, "fase3": 2, "mision":"Cambiar foco de luz"}  
+    "verde":  { "fase1": 1, "fase2": 2, "fase3": 3, "mision": "Patear un penal" }, 
+    "azul":   { "fase1": 2, "fase2": 3, "fase3": 1, "mision": "Ordenar la mochila" }, 
+    "fucsia": { "fase1": 3, "fase2": 1, "fase3": 2, "mision": "Cambiar foco de luz" }  
 };
 
-// 6. Escuchamos la "Fase Global" que manda el Admin
+// Función auxiliar para registrar la fase completada en Firebase
+function marcarFaseCompletada() {
+    if (!faseActualGlobal) return;
+    let claveFase = faseActualGlobal.startsWith('fase') ? faseActualGlobal : `fase${faseActualGlobal}`;
+    
+    if (['fase1', 'fase2', 'fase3'].includes(claveFase)) {
+        const refEstado = ref(db, `kermesse/estadoEquipos/${idEquipo}/${claveFase}`);
+        set(refEstado, "completado")
+            .then(() => {
+                console.log(`Fase ${claveFase} marcada como completada para ${idEquipo}`);
+            })
+            .catch((error) => console.error("Error al actualizar estado en Firebase:", error));
+    }
+}
+
+// 6. Escuchar la "Fase Global"
 const referenciaGlobal = ref(db, `kermesse/estadoGlobal/faseActual`);
 
 onValue(referenciaGlobal, (snapshot) => {
-    const faseGlobal = snapshot.val();
-    
-    // Si la base de datos está vacía, no hacemos nada
-    if (!faseGlobal) return; 
+    faseActualGlobal = String(snapshot.val() || 'intro').toLowerCase();
+    if (!faseActualGlobal) return; 
     
     const divEspera = document.getElementById('mensaje-espera');
     const divsActividades = {
@@ -48,61 +66,74 @@ onValue(referenciaGlobal, (snapshot) => {
         3: document.getElementById('actividad-3')
     };
 
-    // Apagamos todo primero (reseteo visual)
-    divEspera.style.display = 'none';
-    Object.values(divsActividades).forEach(div => div.style.display = 'none');
+    if (divEspera) divEspera.style.display = 'none';
+    Object.values(divsActividades).forEach(div => { if (div) div.style.display = 'none'; });
 
-    // Lógica para mostrar la actividad o mensaje correcto
-    if (faseGlobal === 'intro' || faseGlobal === 'final') {
-        divEspera.style.display = 'block';
-        divEspera.innerHTML = faseGlobal === 'intro' 
-            ? "<h2>¡Prepárense Agentes!</h2><p>Miren la pantalla principal del Colegio Nash.</p>"
-            : "<h2>¡Misión Cumplida!</h2><p>Vuelvan a la base central con sus robots.</p>";
+    if (faseActualGlobal === 'intro' || faseActualGlobal === 'final') {
+        if (divEspera) {
+            divEspera.style.display = 'block';
+            divEspera.innerHTML = faseActualGlobal === 'intro' 
+                ? "<h2>¡Prepárense Agentes!</h2><p>Miren la pantalla principal del Colegio Nash.</p>"
+                : "<h2>¡Misión Cumplida!</h2><p>Vuelvan a la base central con sus robots.</p>";
+        }
             
-    } else if (['fase1', 'fase2', 'fase3'].includes(faseGlobal)) {
+    } else if (['fase1', 'fase2', 'fase3', '1', '2', '3'].includes(faseActualGlobal)) {
+        const claveFase = faseActualGlobal.startsWith('fase') ? faseActualGlobal : `fase${faseActualGlobal}`;
+        const datosEquipo = rotaciones[idEquipo];
         
-        // Buscamos qué estación le toca a ESTE color de equipo en ESTA fase
-        const actividadAsignada = rotaciones[idEquipo]?.[faseGlobal];
-        document.getElementById('tarea-equipo').innerText= rotaciones[idEquipo].mision
-        if (actividadAsignada && divsActividades[actividadAsignada]) {
-            divsActividades[actividadAsignada].style.display = 'block';
+        if (datosEquipo) {
+            const actividadAsignada = datosEquipo[claveFase];
+            const elTarea = document.getElementById('tarea-equipo');
+            if (elTarea) elTarea.innerText = datosEquipo.mision;
+            
+            if (actividadAsignada && divsActividades[actividadAsignada]) {
+                divsActividades[actividadAsignada].style.display = 'block';
+            }
         }
     }
 });
 
+// 7. Mensajes Secretos por Equipo
+let MENSAJE_SECRETO_CORRECTO = "";
 
-
-
-
-
-    var MENSAJE_SECRETO_CORRECTO;
-if (idEquipo ==="verde"){
-   MENSAJE_SECRETO_CORRECTO = "La computadora calcula muy rápido, pero las ideas mágicas y divertidas solo salen de la imaginación de los chicos del Nash"
-}else if(idEquipo === "rojo"){
-   MENSAJE_SECRETO_CORRECTO = "Una máquina puede copiar un dibujo, pero inventar cosas nuevas con una sonrisa es un superpoder de la familia del Nash"
-
-}else{
-    MENSAJE_SECRETO_CORRECTO = "La inteligencia artificial es como un robot rápido, pero la verdadera creatividad la ponemos nosotros trabajando juntos en familia en el Nash"
+if (idEquipo === "verde") {
+    MENSAJE_SECRETO_CORRECTO = "La computadora calcula muy rápido, pero las ideas mágicas y divertidas solo salen de la imaginación de los chicos del Nash";
+} else if (idEquipo === "azul") {
+    MENSAJE_SECRETO_CORRECTO = "Una máquina puede copiar un dibujo, pero inventar cosas nuevas con una sonrisa es un superpoder de la familia del Nash";
+} else { // fucsia
+    MENSAJE_SECRETO_CORRECTO = "La inteligencia artificial es como un robot rápido, pero la verdadera creatividad la ponemos nosotros trabajando juntos en familia en el Nash";
 }
-// Escuchamos el clic del botón de verificación dentro de la Estación 1
 
-
-
-
+// 8. Event Listener unificado
 document.addEventListener('click', (e) => {
+    // Verificación Estación 1
     if (e.target && e.target.id === 'btn-verificar') {
-        const inputVal = document.getElementById('input-mensaje-secreto').value.trim().toUpperCase().replaceAll(/\s/g, "").replaceAll(".", "").replaceAll(",","");
+        const inputVal = document.getElementById('input-mensaje-secreto').value.trim().toUpperCase().replaceAll(/\s/g, "").replaceAll(".", "").replaceAll(",", "");
         const resultadoP = document.getElementById('resultado-secreto');
-        console.log(inputVal)
-        MENSAJE_SECRETO_CORRECTO = MENSAJE_SECRETO_CORRECTO.trim().toUpperCase().replaceAll(/\s/g, "").replaceAll(".", "").replaceAll(",","")
-        console.log(MENSAJE_SECRETO_CORRECTO)
+        const secretoLimpio = MENSAJE_SECRETO_CORRECTO.trim().toUpperCase().replaceAll(/\s/g, "").replaceAll(".", "").replaceAll(",", "");
 
-        if (inputVal === MENSAJE_SECRETO_CORRECTO) {
+        if (inputVal === secretoLimpio) {
             resultadoP.style.color = "#00ff66";
             resultadoP.innerText = "¡EXCELENTE! Mensaje correcto, la IA ha aprendido.";
+            marcarFaseCompletada();
         } else {
-            resultadoP.style.color = "#ff3333";
+            resultadoP.style.color = "#ff3355";
             resultadoP.innerText = "Incorrecto. ¡Vuelvan a revisar el dorso de las fotos!";
         }
     }
-})
+
+    // Verificación Estación 2
+    if (e.target && e.target.id === 'btn-bailar') {
+        const resultadoP2 = document.getElementById('resultado-bailar');
+        const inputBailar = document.getElementById('input-bailar').value.trim().toUpperCase().replaceAll(/\s/g, "").replaceAll(".", "").replaceAll(",", "");
+        
+        if (inputBailar === "BAILAR") {
+            resultadoP2.style.color = "#00ff66";
+            resultadoP2.innerText = "¡EXCELENTE! Bailar es la clave.";
+            marcarFaseCompletada();
+        } else {
+            resultadoP2.style.color = "#ff3355";
+            resultadoP2.innerText = "Incorrecto. Esa no es la clave.";
+        }
+    }
+});

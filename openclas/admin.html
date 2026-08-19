@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Kermesse</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-danger {
+            background-color: #ff3355 !important;
+            color: #ffffff !important;
+            margin-top: 25px !important;
+            border: 2px solid #ff0044 !important;
+            font-weight: bold;
+        }
+        .btn-danger:hover {
+            background-color: #cc0033 !important;
+            box-shadow: 0 0 15px rgba(255, 0, 68, 0.6) !important;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -17,6 +30,10 @@
             <button onclick="cambiarFase('fase2')">Fase 2</button>
             <button onclick="cambiarFase('fase3')">Fase 3</button>
             <button onclick="cambiarFase('final')">Final</button>
+            
+            <hr style="border-color: #333; margin: 20px 0;">
+
+            <button class="btn-danger" onclick="reiniciarJuego()">🔄 Reiniciar Juego</button>
         </div>
     </div>
     
@@ -24,10 +41,3 @@
     <script type="module" src="admin.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-

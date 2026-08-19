@@ -1,5 +1,5 @@
 /* ==========================================
-   ESTILOS GENERALES - CENTRO DE MANDO SCI-FI
+   ESTILOS GENERALES - CENTRO DE MANDO NEÓN
    ========================================== */
 * {
     box-sizing: border-box;
@@ -9,8 +9,8 @@
 
 body {
     font-family: 'Courier New', Courier, monospace;
-    background-color: #0b0f19;
-    color: #00ffcc;
+    background-color: #090412; /* Fondo índigo/morado hiper oscuro */
+    color: #00ff66; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,14 +24,14 @@ body {
 .container, .pantalla-tele {
     width: 95vw;
     height: 92vh;
-    background: rgba(15, 23, 42, 0.95);
-    border: 3px solid #00ffcc;
+    background: rgba(22, 10, 38, 0.95); 
+    border: 3px solid #ff007f; /* Borde Fucsia */
     border-radius: 16px;
-    box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+    box-shadow: 0 0 35px rgba(255, 0, 127, 0.35);
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    align-items: center; /* Centra horizontalmente los elementos hijos */
+    align-items: center;
     padding: 2rem;
     text-align: center;
     overflow: hidden;
@@ -44,7 +44,7 @@ body {
 h1 {
     font-size: 2.8rem;
     color: #ffffff;
-    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    text-shadow: 0 0 10px #ff007f, 0 0 20px #00ff66; 
     letter-spacing: 2px;
     margin: 5px 0;
     width: 100%;
@@ -53,7 +53,7 @@ h1 {
 
 p {
     font-size: 1.5rem;
-    color: #94a3b8;
+    color: #e0b3ff; /* Lila claro para excelente legibilidad */
     text-align: center;
 }
 
@@ -63,20 +63,20 @@ p {
 #btn-iniciar-audio {
     padding: 25px 50px;
     font-size: 2rem;
-    background: #ff0055;
-    color: white;
-    border: 2px solid #ff77a9;
+    background: #ff007f; /* Fucsia */
+    color: #ffffff;
+    border: 2px solid #00f3ff; /* Cian Neón */
     border-radius: 12px;
     cursor: pointer;
     font-family: 'Courier New', Courier, monospace;
     font-weight: bold;
-    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
     transition: all 0.2s ease;
 }
 
 #btn-iniciar-audio:hover {
-    background: #ff3377;
-    box-shadow: 0 0 30px rgba(255, 0, 85, 0.9);
+    background: #ff3399;
+    box-shadow: 0 0 35px rgba(255, 0, 127, 0.9);
     transform: scale(1.05);
 }
 
@@ -85,9 +85,9 @@ p {
    ========================================== */
 .cronometro {
     font-size: 5.5rem;
-    color: #ffcc00;
+    color: #00ff66; /* Verde Neón */
     font-weight: bold;
-    text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+    text-shadow: 0 0 25px rgba(0, 255, 102, 0.7);
     margin: 10px 0;
     letter-spacing: 3px;
     width: 100%;
@@ -98,19 +98,19 @@ p {
    TABLA DE ESTADOS DE LOS EQUIPOS
    ========================================== */
 .tabla-estado {
-    margin: 10px auto; /* El auto a los lados ayuda a centrar bloques */
+    margin: 10px auto;
     font-size: 1.5rem;
-    background: rgba(30, 41, 59, 0.8);
+    background: rgba(30, 15, 50, 0.85);
     padding: 15px 30px;
     border-radius: 12px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    border: 2px solid #334155;
-    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ff007f;
+    box-shadow: inset 0 0 15px rgba(255, 0, 127, 0.3);
     width: 90%;
-    max-width: 800px;
-    align-items: stretch; /* Estira las filas para manejar el espacio interno uniformemente */
+    max-width: 1500px;
+    align-items: stretch;
 }
 
 .tabla-estado p {
@@ -119,17 +119,17 @@ p {
     justify-content: space-between;
     align-items: center;
     font-weight: bold;
-    color: #f8fafc;
+    color: #ffffff;
     width: 100%;
 }
 
 /* ==========================================
-   BADGES Y COLORES DE EQUIPOS
+   BADGES Y COLORES DE LOS 3 EQUIPOS
    ========================================== */
 .badge-estado {
-    background: rgba(255, 165, 0, 0.2);
-    border: 1px solid #ffaa00;
-    color: #ffaa00;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #e0b3ff;
+    color: #e0b3ff;
     padding: 4px 12px;
     border-radius: 6px;
     font-size: 1.2rem;
@@ -137,30 +137,33 @@ p {
     white-space: nowrap;
 }
 
+/* Equipo Verde: Verde Neón */
 #status-verde, .status-verde {
     color: #00ff66;
-    text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+    text-shadow: 0 0 12px rgba(0, 255, 102, 0.8);
 }
 
-#status-amarillo, .status-amarillo {
-    color: #ffcc00;
-    text-shadow: 0 0 8px rgba(255, 204, 0, 0.6);
+/* Equipo Fucsia: Fucsia Neón */
+#status-fucsia, .status-fucsia {
+    color: #ff007f;
+    text-shadow: 0 0 12px rgba(255, 0, 127, 0.8);
 }
 
-#status-rojo, .status-rojo {
-    color: #ff3333;
-    text-shadow: 0 0 8px rgba(255, 51, 51, 0.6);
+/* Equipo Azul: Cian Neón (Súper luminoso sobre fondo morado) */
+#status-azul, .status-azul {
+    color: #00f3ff;
+    text-shadow: 0 0 12px rgba(0, 243, 255, 0.85);
 }
 
-
-
-/* Contenedor principal de la estación para darle un marco prolijo */
+/* ==========================================
+   TARJETAS DE ESTACIONES Y BORDES
+   ========================================== */
 .estacion-card {
-    background: rgba(30, 41, 59, 0.6);
-    border: 2px solid #ff3355;
+    background: rgba(30, 15, 50, 0.85);
+    border: 2px solid #00f3ff; /* Borde Cian Neón */
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 0 20px rgba(255, 51, 85, 0.2);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
     text-align: left;
     max-width: 600px;
     margin: 0 auto;
@@ -169,19 +172,19 @@ p {
 .estacion-card h2 {
     text-align: center;
     margin-bottom: 15px;
+    color: #00ff66; /* Verde Neón */
 }
 
 .instruccion-principal {
     text-align: center;
     font-size: 1.1rem;
-    color: #cbd5e1;
+    color: #e0b3ff;
     margin-bottom: 15px;
 }
 
-/* Caja especial para la tarea que le toca al equipo */
 .bloque-tarea {
-    background: rgba(15, 23, 42, 0.9);
-    border-left: 4px solid #ffcc00;
+    background: rgba(22, 10, 38, 0.95);
+    border-left: 4px solid #ff007f; /* Línea lateral Fucsia */
     padding: 15px;
     border-radius: 6px;
     margin: 15px 0;
@@ -189,26 +192,25 @@ p {
 
 .subtitulo-tarea {
     font-size: 1rem;
-    color: #e2e8f0;
+    color: #ffffff;
     margin-bottom: 8px;
 }
 
 #tarea-equipo {
     font-size: 1.2rem;
-    color: #ffcc00;
+    color: #00f3ff; /* Cian Neón */
     font-weight: bold;
     text-align: center;
     margin-top: 5px;
 }
 
-/* Caja de ayuda / tips */
 .bloque-ayuda {
-    background: rgba(51, 65, 85, 0.4);
-    border: 1px dashed #64748b;
+    background: rgba(40, 20, 60, 0.5);
+    border: 1px dashed #00ff66; /* Borde Verde */
     padding: 12px;
     border-radius: 6px;
     font-size: 0.95rem;
-    color: #94a3b8;
+    color: #e0b3ff;
     text-align: center;
     margin-top: 15px;
 }
