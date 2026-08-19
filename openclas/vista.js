@@ -89,11 +89,13 @@ function actualizarInterfaz() {
 
 // 3. Código exclusivo para la Estación de Prompting
 function ejecutarCodigoEstacion3() {
-    window.open("https://gemini.google.com", "VentanaGemini", "width=1024,height=768,scrollbars=yes,resizable=yes");
+
     descargarImagenEjemplo();
+    window.open("https://gemini.google.com", "VentanaGemini", "width=1024,height=768,scrollbars=yes,resizable=yes");
 }
 
 function descargarImagenEjemplo() {
+    console.log("Esto esta funcionando")
     const urlImagen = "tarjeta_ejemplo.png"; 
     const a = document.createElement('a');
     a.href = urlImagen;
