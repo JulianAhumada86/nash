@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Agentes - Colegio Nash</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <title>Panel de Agentes - Misión 2040</title>
+    <!-- Cargamos la fuente oficial de emojis de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
+    
     <div class="container">
         <h1 id="nombre-equipo">Cargando Agente...</h1>
         
@@ -19,41 +24,118 @@
         <!-- ESTACIÓN 1 -->
         <div id="actividad-1" class="estacion-card" style="display: none;">
             <h2 style="color: #00ff66;">Estación 1: Enseñando a la IA</h2>
-            <p class="instruccion-principal">Inspeccionen las fotos impresas. Encuentren las reales, que les serviran para avanzar</p>
-            <div style="margin-top: 20px; text-align: center;">
-                <textarea id="input-mensaje-secreto" placeholder="..." rows="3" style="padding: 12px; font-size: 1rem; width: 90%; max-width: 500px; border-radius: 8px; border: 2px solid #00ff66; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; resize: none;"></textarea>
-                <br>
-                <button id="btn-verificar" style="margin-top: 15px; padding: 12px 24px; font-size: 1.1rem; background: #00ff66; color: #090412; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);">Enviar Mensaje</button>
-                <p id="resultado-secreto" style="margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></p>
+            <p class="instruccion-principal">Inspeccionen las fotos impresas para encontrar las reales. Identifiquen la secuencia de fotos para formar las 5 palabras.</p>
+            
+            <!-- GRID CONTENEDOR (2 COLUMNAS) -->
+            <div class="grid-palabras">
+                
+                <!-- PALABRA 1 (4 fotos) -->
+                <div class="bloque-palabra">
+                    <div id="fotos-p1" class="fotos-display">
+                        <img src="emojis/A.png" alt="Foto 1" class="foto-miniatura">
+                        <img src="emojis/M.png" alt="Foto 2" class="foto-miniatura">
+                        <img src="emojis/O.png" alt="Foto 3" class="foto-miniatura">
+                        <img src="emojis/R.png" alt="Foto 4" class="foto-miniatura">
+                    </div>
+                    <input id="input-p1" type="text" placeholder="..." class="input-palabra">
+                    <span id="feedback-p1" class="feedback-span"></span>
+                </div>
+
+                <!-- PALABRA 2 (4 fotos) -->
+                <div class="bloque-palabra">
+                    <div id="fotos-p2" class="fotos-display">
+                        <img src="emojis/P.png" alt="Foto 1" class="foto-miniatura">
+                        <img src="emojis/I.png" alt="Foto 2" class="foto-miniatura">
+                        <img src="emojis/E.png" alt="Foto 3" class="foto-miniatura">
+                        <img src="emojis/L.png" alt="Foto 4" class="foto-miniatura">
+                    </div>
+                    <input id="input-p2" type="text" placeholder="..." class="input-palabra">
+                    <span id="feedback-p2" class="feedback-span"></span>
+                </div>
+
+                <!-- PALABRA 3 (5 fotos) -->
+                <div class="bloque-palabra">
+                    <div id="fotos-p3" class="fotos-display">
+                        <img src="emojis/H.png" alt="Foto 1" class="foto-miniatura">
+                        <img src="emojis/U.png" alt="Foto 2" class="foto-miniatura">
+                        <img src="emojis/M.png" alt="Foto 3" class="foto-miniatura">
+                        <img src="emojis/O.png" alt="Foto 4" class="foto-miniatura">
+                        <img src="emojis/R.png" alt="Foto 5" class="foto-miniatura">
+                    </div>
+                    <input id="input-p3" type="text" placeholder="..." class="input-palabra">
+                    <span id="feedback-p3" class="feedback-span"></span>
+                </div>
+
+                <!-- PALABRA 4 (5 fotos) -->
+                <div class="bloque-palabra">
+                    <div id="fotos-p4" class="fotos-display">
+                        <img src="emojis/O.png" alt="Foto 1" class="foto-miniatura">
+                        <img src="emojis/R.png" alt="Foto 2" class="foto-miniatura">
+                        <img src="emojis/E.png" alt="Foto 3" class="foto-miniatura">
+                        <img src="emojis/J.png" alt="Foto 4" class="foto-miniatura">
+                        <img src="emojis/A.png" alt="Foto 5" class="foto-miniatura">
+                    </div>
+                    <input id="input-p4" type="text" placeholder="..." class="input-palabra">
+                    <span id="feedback-p4" class="feedback-span"></span>
+                </div>
+
+                <!-- PALABRA 5 (AL MEDIO ABAJO - 10 fotos) -->
+                <div class="bloque-palabra palabra-centrada">
+                    <div id="fotos-p5" class="fotos-display">
+                        <img src="emojis/A.png" alt="Foto 1" class="foto-miniatura">
+                        <img src="emojis/M.png" alt="Foto 2" class="foto-miniatura">
+                        <img src="emojis/A.png" alt="Foto 3" class="foto-miniatura">
+                        <img src="emojis/B.png" alt="Foto 4" class="foto-miniatura">
+                        <img src="emojis/I.png" alt="Foto 5" class="foto-miniatura">
+                        <img src="emojis/L.png" alt="Foto 6" class="foto-miniatura">
+                        <img src="emojis/I.png" alt="Foto 7" class="foto-miniatura">
+                        <img src="emojis/D.png" alt="Foto 8" class="foto-miniatura">
+                        <img src="emojis/A.png" alt="Foto 9" class="foto-miniatura">
+                        <img src="emojis/D.png" alt="Foto 10" class="foto-miniatura">
+                    </div>
+                    <input id="input-p5" type="text" placeholder="..." class="input-palabra">
+                    <span id="feedback-p5" class="feedback-span"></span>
+                </div>
+
+            </div>
+
+            <!-- BOTÓN Y RESULTADO -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="btn-verificar" class="btn-estacion1">Verificar Mensaje</button>
+                <p id="resultado-secreto" style="margin-top: 10px; font-weight: bold; font-size: 1.2rem;"></p>
             </div>
         </div>
 
         <!-- ESTACIÓN 2 -->
         <div id="actividad-2" class="estacion-card" style="display: none;">
             <h2 style="color: #00d8ff;">Estación 2: Robot Entrenador (IKO)</h2>
-            <p class="instruccion-principal">El robot IKO está desconfigurado. ¡Solo los chicos tienen la capacidad de tocarlo! Deberán configurarlo para encontrar el camino</p>
-            
+            <p class="instruccion-principal">⚠️ <strong>REGLA DE ORO:</strong> ¡Los padres tienen prohibido tocar al robot! </p>
+            <p class="instruccion-principal">Sigan el camino marcado, al final está la clave</p>
             <div style="margin-top: 20px; text-align: center;">
-                <input id="input-bailar" placeholder="Descubre la clave..." style="padding: 12px; font-size: 1rem; width: 90%; max-width: 300px; border-radius: 8px; border: 2px solid #00d8ff; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; text-align: center;">
+                <input id="input-bailar" placeholder="Codigo..." style="padding: 12px; font-size: 1rem; width: 90%; max-width: 300px; border-radius: 8px; border: 2px solid #00d8ff; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: inherit; text-align: center;">
                 <br>
-                <button id="btn-bailar" style="margin-top: 15px; padding: 12px 24px; font-size: 1.1rem; background: #00d8ff; color: #090412; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 216, 255, 0.5);">Validar Clave</button>
+                <button id="btn-bailar" style="margin-top: 15px; padding: 12px 24px; font-size: 1.1rem; background: #00d8ff; color: #090412; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0, 216, 255, 0.5);">Validar Codigo</button>
                 <p id="resultado-bailar" style="margin-top: 15px; font-weight: bold; font-size: 1.2rem;"></p>
             </div>
         </div>
 
         <!-- ESTACIÓN 3 -->
-        <div id="actividad-3" class="estacion-card" style="display: none;">
+        <div id="actividad-3" class="estacion-card" style="display: none; max-width: 900px;">
             <h2 style="color: #ff007f;">Estación 3: Prompting y Comandos</h2>
             
-            <p class="instruccion-principal">Esta tarea se realiza en las pantallas de los costados.</p>
+            <p class="instruccion-principal">¡Divídanse en las 2 computadoras de los costados! Elijan 2 por computadora y pidan a la Inteligencia Artificial Gemini que lo dibuje.</p>
             
-            <div class="bloque-tarea">
-                <p class="subtitulo-tarea"> Con ayuda de la IA🤖 Gemini deberán crear 3 tarjetas IKO para cumplir la siguiente tarea:</p>
-                <p id="tarea-equipo" class="texto-tarea-dinamica">Cargando tarea...</p>
+            <div class="bloque-tarea" style="background: rgba(255, 0, 127, 0.1); border: 2px dashed #ff007f; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                <p class="subtitulo-tarea" style="margin: 0 0 15px 0; font-weight: bold; font-size: 1.2rem; text-align: center;">🎯 Misiones de Creación (2 por computadora):</p>
+                
+                <!-- Cuadrícula donde se inyectarán los 4 prompts -->
+                <div id="contenedor-misiones" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; text-align: left;">
+                    <!-- Las misiones cargan desde JS -->
+                </div>
             </div>
             
-            <div class="bloque-ayuda">
-                <p>💡 <strong>Ayuda:</strong> Se te descargó un ejemplo de tarjeta para que la IA tenga como referencia.</p>
+            <div class="bloque-ayuda" style="margin-top: 20px;">
+                <p>💡 <strong>Consejo de Agente:</strong> Incluyan detalles sobre el personaje, la ropa, qué está haciendo y el fondo para que la IA cree la imagen perfecta.</p>
             </div>
         </div>
     </div>

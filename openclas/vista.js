@@ -15,7 +15,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
-// Matriz de rotaciones normalizada (Verde, Azul, Fucsia)
+// Matriz de rotaciones (Verde, Azul, Fucsia)
 const rotacionesTele = {
     "verde":  { "fase1": "Enseñando a la IA", "fase2": "Robot Entrenador (IKO)", "fase3": "Prompting y Comandos" },
     "azul":   { "fase1": "Robot Entrenador (IKO)", "fase2": "Prompting y Comandos", "fase3": "Enseñando a la IA" },
@@ -42,8 +42,8 @@ if (['verde', 'azul', 'fucsia'].includes(idEquipo) && contenedor) {
 let faseActual = "intro";
 let accionEjecutadaEstacion3 = false;
 
-// 2. Función principal para actualizar la interfaz del equipo
-function actualizarInterfaz() {
+// 2. Actualizar la interfaz evaluando si le toca Prompting en la fase actual
+function actualizarInterfaz(estadoGuardado) {
     if (faseActual === 'intro') {
         if (mensajeFaseP) mensajeFaseP.innerText = "¡Bienvenidos agentes, esta es su mesa de trabajo!";
         if (btnCompletar) btnCompletar.style.display = 'none';
@@ -58,44 +58,45 @@ function actualizarInterfaz() {
         return;
     }
 
-    // Normalizar la clave de fase ("1", "2", "3" -> "fase1", "fase2", "fase3")
     let claveFase = faseActual.startsWith('fase') ? faseActual : `fase${faseActual}`;
-
-    // Mostrar nombre de la actividad asignada a este equipo
     const actividad = rotacionesTele[idEquipo]?.[claveFase] || `Actividad activa: ${claveFase.toUpperCase()}`;
+    
     if (mensajeFaseP) mensajeFaseP.innerText = `ACTIVIDAD: ${actividad}`;
-    if(actividad==="Prompting y Comandos")
-    // Habilitar botón de finalizar reto SOLO en Fase 3
-     {
-        btnCompletar.style.display = 'inline-block';
-        btnCompletar.disabled = false;
-        btnCompletar.innerText = "Completar Reto";
-    } else if (btnCompletar) {
-        btnCompletar.style.display = 'none';
-    }
 
-    // Verificar si a este equipo le toca la estación de Prompting / Gemini
-    const esEstacion3 = actividad.toLowerCase().includes("prompting");
+    // Verificar si en esta fase le toca la estación de Prompting
+    const esEstacionPrompting = actividad.toLowerCase().includes("prompting");
 
-    if (esEstacion3) {
+    if (esEstacionPrompting) {
+        // Mostrar botón de completar solo en la estación de Prompting
+        if (btnCompletar) {
+            btnCompletar.style.display = 'inline-block';
+            if (estadoGuardado === 'completado') {
+                btnCompletar.innerText = "¡Reto Completado!";
+                btnCompletar.disabled = true;
+            } else {
+                btnCompletar.innerText = "Completar Reto";
+                btnCompletar.disabled = false;
+            }
+        }
+
         if (!accionEjecutadaEstacion3) {
             accionEjecutadaEstacion3 = true;
             ejecutarCodigoEstacion3();
         }
     } else {
+        // Ocultar botón en las otras dos estaciones
+        if (btnCompletar) btnCompletar.style.display = 'none';
         accionEjecutadaEstacion3 = false;
     }
 }
 
-// 3. Código exclusivo para la Estación de Prompting
+// 3. Descarga e inicio de Gemini para Prompting
 function ejecutarCodigoEstacion3() {
-
-    descargarImagenEjemplo();
     window.open("https://gemini.google.com", "VentanaGemini", "width=1024,height=768,scrollbars=yes,resizable=yes");
 }
 
 function descargarImagenEjemplo() {
-    console.log("Esto esta funcionando")
+    console.log("Descargando tarjeta de ejemplo...");
     const urlImagen = "tarjeta_ejemplo.png"; 
     const a = document.createElement('a');
     a.href = urlImagen;
@@ -105,11 +106,11 @@ function descargarImagenEjemplo() {
     document.body.removeChild(a);
 }
 
-// 4. Marcar fase como completada en Realtime Database (SOLO Fase 3)
+// 4. Marcar la fase en la que se encuentra el equipo como completada
 function marcarFaseCompletada() {
     let claveFase = faseActual.startsWith('fase') ? faseActual : `fase${faseActual}`;
     
-    if (claveFase === 'fase3') {
+    if (['fase1', 'fase2', 'fase3'].includes(claveFase)) {
         const refEstado = ref(db, `kermesse/estadoEquipos/${idEquipo}/${claveFase}`);
         
         set(refEstado, "completado")
@@ -124,30 +125,24 @@ function marcarFaseCompletada() {
     }
 }
 
-// Event listener para el botón de completar
 btnCompletar?.addEventListener('click', () => {
     marcarFaseCompletada();
 });
 
-// 5. Escuchar cambios de fase global en tiempo real
+// 5. Escuchar fase global y consultar el estado actual en Firebase
 const referenciaGlobal = ref(db, `kermesse/estadoGlobal/faseActual`);
 
 onValue(referenciaGlobal, (snapshot) => {
     faseActual = String(snapshot.val() || "intro").toLowerCase();
-    
-    // Verificar si la fase actual ya había sido completada por este equipo previamente
     let claveFase = faseActual.startsWith('fase') ? faseActual : `fase${faseActual}`;
-    if (claveFase === 'fase3') {
+    
+    if (['fase1', 'fase2', 'fase3'].includes(claveFase)) {
         const refEstadoIndividual = ref(db, `kermesse/estadoEquipos/${idEquipo}/${claveFase}`);
         onValue(refEstadoIndividual, (subSnap) => {
             const estadoActual = subSnap.val();
-            actualizarInterfaz();
-            if (estadoActual === 'completado' && btnCompletar) {
-                btnCompletar.innerText = "¡Reto Completado!";
-                btnCompletar.disabled = true;
-            }
-        }, { onlyOnce: true });
+            actualizarInterfaz(estadoActual);
+        });
     } else {
-        actualizarInterfaz();
+        actualizarInterfaz(null);
     }
 });
