@@ -3,20 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Kermesse</title>
+    <title>CENTRO DE MANDO - PANEL ADMIN</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .btn-danger {
-            background-color: #ff3355 !important;
-            color: #ffffff !important;
-            margin-top: 25px !important;
-            border: 2px solid #ff0044 !important;
+        /* Estilos específicos y mejorados para el Panel Admin */
+        body {
+            background-color: #090412;
+            color: #00ff66;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-y: auto;
+        }
+
+        .container {
+            width: 95vw;
+            max-width: 1000px;
+            background: rgba(22, 10, 38, 0.95);
+            border: 3px solid #ff007f; /* Borde Fucsia Neón */
+            border-radius: 16px;
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.35);
+            padding: 2.5rem;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #00ff66;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #00f3ff; /* Cian Neón */
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+        }
+
+        /* Botones generales del panel */
+        button {
+            background: rgba(30, 15, 50, 0.9);
+            color: #ffffff;
+            border: 2px solid #00f3ff;
+            padding: 10px 20px;
+            font-size: 1rem;
             font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            transition: all 0.2s ease;
+            margin: 5px;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #00f3ff;
+            color: #090412;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* Botón de peligro (Reiniciar) */
+        .btn-danger {
+            background-color: rgba(255, 51, 85, 0.2) !important;
+            color: #ff3355 !important;
+            border: 2px solid #ff3355 !important;
+            box-shadow: 0 0 10px rgba(255, 51, 85, 0.3) !important;
         }
         .btn-danger:hover {
-            background-color: #cc0033 !important;
-            box-shadow: 0 0 15px rgba(255, 0, 68, 0.6) !important;
+            background-color: #ff3355 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(255, 51, 85, 0.8) !important;
+            transform: scale(1.05);
         }
+
+        /* Botón de la Tele */
+        .btn-tele {
+            background-color: rgba(153, 51, 255, 0.2) !important;
+            color: #cc99ff !important;
+            border: 2px solid #9933ff !important;
+            box-shadow: 0 0 10px rgba(153, 51, 255, 0.3) !important;
+        }
+        .btn-tele:hover {
+            background-color: #9933ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(153, 51, 255, 0.8) !important;
+            transform: scale(1.05);
+        }
+
+        /* Tablero y tarjetas de los equipos */
+        #tablero-equipos {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .card-equipo {
+            background: rgba(30, 15, 50, 0.85);
+            border: 2px solid #444;
+            padding: 20px;
+            border-radius: 12px;
+            width: 260px;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        .card-equipo.verde { border-color: #00ff66; box-shadow: 0 0 15px rgba(0,255,102,0.25); }
+        .card-equipo.azul { border-color: #00f3ff; box-shadow: 0 0 15px rgba(0,243,255,0.25); }
+        .card-equipo.fucsia { border-color: #ff007f; box-shadow: 0 0 15px rgba(255,0,127,0.25); }
+        
+        .card-equipo h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+
+        .card-equipo p {
+            font-size: 0.95rem;
+            color: #e0b3ff;
+            margin: 5px 0;
+        }
+
+        .estado-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin: 12px 0;
+            letter-spacing: 1px;
+        }
+        .estado-badge.completado { background: rgba(0, 255, 102, 0.2); color: #00ff66; border: 1px solid #00ff66; box-shadow: 0 0 8px rgba(0,255,102,0.4); }
+        .estado-badge.pendiente { background: rgba(255, 51, 85, 0.2); color: #ff3355; border: 1px solid #ff3355; box-shadow: 0 0 8px rgba(255,51,85,0.4); }
     </style>
 </head>
 <body>
@@ -24,14 +153,27 @@
         <h1>Panel de Control</h1>
 
         <div class="equipo-control">
-            <h2>Control Global (Tele y Equipos)</h2>
-            <button onclick="cambiarFase('intro')">Introducción</button>
-            <button onclick="cambiarFase('fase1')">Fase 1</button>
-            <button onclick="cambiarFase('fase2')">Fase 2</button>
-            <button onclick="cambiarFase('fase3')">Fase 3</button>
-            <button onclick="cambiarFase('final')">Final</button>
+            <h2>1. Control Global de Fases</h2>
+            <div>
+                <button onclick="cambiarFase('intro')">Introducción</button>
+                <button onclick="cambiarFase('fase1')">Fase 1</button>
+                <button onclick="cambiarFase('fase2')">Fase 2</button>
+                <button onclick="cambiarFase('fase3')">Fase 3</button>
+                <button onclick="cambiarFase('final')">Final</button>
+            </div>
             
-            <hr style="border-color: #333; margin: 20px 0;">
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <h2>2. Estado de los Equipos</h2>
+            <!-- Acá se inyectan las tarjetas desde JS -->
+            <div id="tablero-equipos"></div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+
+            <h2>3. Control de Pantalla Principal (Tele)</h2>
+            <button class="btn-tele" onclick="dispararAudioTele()">🔊 Reproducir Audio en Tele</button>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
 
             <button class="btn-danger" onclick="reiniciarJuego()">🔄 Reiniciar Juego</button>
         </div>

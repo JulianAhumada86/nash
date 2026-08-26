@@ -2,14 +2,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebas
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCGKEwaP2xfGDnRsh3ifF0_semXhom7CQw",
-  authDomain: "prueba-ade69.firebaseapp.com",
-  databaseURL: "https://prueba-ade69-default-rtdb.firebaseio.com",
-  projectId: "prueba-ade69",
-  storageBucket: "prueba-ade69.firebasestorage.app",
-  messagingSenderId: "99537890843",
-  appId: "1:99537890843:web:7ef1ae9406f420534652be",
-  measurementId: "G-JWW4H4RYNC"
+    apiKey: "AIzaSyCGKEwaP2xfGDnRsh3ifF0_semXhom7CQw",
+    authDomain: "prueba-ade69.firebaseapp.com",
+    databaseURL: "https://prueba-ade69-default-rtdb.firebaseio.com",
+    projectId: "prueba-ade69",
+    storageBucket: "prueba-ade69.firebasestorage.app",
+    messagingSenderId: "99537890843",
+    appId: "1:99537890843:web:7ef1ae9406f420534652be",
+    measurementId: "G-JWW4H4RYNC"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -17,7 +17,8 @@ const db = getDatabase(app);
 
 let timerInterval = null;
 let audioActual = null;
-let estadoEquiposData = {}; // Guarda los estados completados de cada equipo
+let estadoEquiposData = {}; 
+let faseActualGlobal = 'intro'; // Guardamos la fase actual globalmente
 
 function iniciarCronometro(elementoId) {
     clearInterval(timerInterval);
@@ -45,31 +46,12 @@ const rotacionesTele = {
     "fucsia": { "fase1": "Prompting y Comandos", "fase2": "Enseñando a la IA", "fase3": "Robot Entrenador (IKO)" }
 };
 
-
-
-// A. Escuchar la fase global
-const referenciaGlobal = ref(db, `kermesse/estadoGlobal/faseActual`);
-
-onValue(referenciaGlobal, (snapshot) => {
-    const fase = String(snapshot.val() || 'intro').toLowerCase();
-    console.log("Fase actual en Tele:", fase);
-
+// Función centralizada para reproducir el audio según la fase
+function reproducirAudioFase(fase) {
     if (audioActual) {
         audioActual.pause();
         audioActual.currentTime = 0;
     }
-    clearInterval(timerInterval);
-
-    const pantallas = ['intro', 'fase1', 'fase2', 'fase3', 'final'];
-    pantallas.forEach(p => {
-        const el = document.getElementById(`pantalla-${p}`);
-        if (el) el.style.display = 'none';
-    });
-
-    const pantallaActiva = document.getElementById(`pantalla-${fase}`);
-    if (pantallaActiva) pantallaActiva.style.display = 'block';
-
-    actualizarTablasEstado(fase);
 
     let nombreAudio = null;
     if (fase === 'intro') {
@@ -99,14 +81,45 @@ onValue(referenciaGlobal, (snapshot) => {
             }
         });
     }
+}
+
+// A. Escuchar la fase global
+const referenciaGlobal = ref(db, `kermesse/estadoGlobal/faseActual`);
+
+onValue(referenciaGlobal, (snapshot) => {
+    faseActualGlobal = String(snapshot.val() || 'intro').toLowerCase();
+    console.log("Fase actual en Tele:", faseActualGlobal);
+
+    clearInterval(timerInterval);
+
+    const pantallas = ['intro', 'fase1', 'fase2', 'fase3', 'final'];
+    pantallas.forEach(p => {
+        const el = document.getElementById(`pantalla-${p}`);
+        if (el) el.style.display = 'none';
+    });
+
+    const pantallaActiva = document.getElementById(`pantalla-${faseActualGlobal}`);
+    if (pantallaActiva) pantallaActiva.style.display = 'block';
+
+    actualizarTablasEstado(faseActualGlobal);
+    reproducirAudioFase(faseActualGlobal);
 });
 
-// B. Escuchar en tiempo real las respuestas de los equipos
+// B. Escuchar la señal de re-producir audio enviada desde el Admin
+const referenciaTriggerAudio = ref(db, `kermesse/triggerAudio`);
+onValue(referenciaTriggerAudio, (snapshot) => {
+    const timestamp = snapshot.val();
+    if (!timestamp) return;
+    
+    console.log("Señal de reinicio de audio recibida desde Admin");
+    reproducirAudioFase(faseActualGlobal);
+});
+
+// C. Escuchar en tiempo real las respuestas de los equipos
 const referenciaEquipos = ref(db, `kermesse/estadoEquipos`);
 
 onValue(referenciaEquipos, (snapshot) => {
     estadoEquiposData = snapshot.val() || {};
-    // Re-evaluar los textos de la tabla cuando llegue una actualización de equipo
     const faseActual = document.querySelector('.pantalla-tele[style*="display: block"]')?.id.replace('pantalla-', '') || 'intro';
     actualizarTablasEstado(faseActual);
 });
@@ -127,7 +140,6 @@ function actualizarTablasEstado(fase) {
             if (spanActividad) spanActividad.innerText = asignacion;
             
             if (spanEstado) {
-                // Verificar si este equipo completó esta fase específica en Firebase
                 const estado = estadoEquiposData[color]?.[claveFase];
                 if (estado === 'completado') {
                     spanEstado.innerText = "Completado";

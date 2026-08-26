@@ -185,12 +185,21 @@ const mapColores = {
 
 let secuenciaActual = [];
 let frasesEncontradas = new Set();
-// Obtiene el diccionario del equipo actual (si es 'fucsia' o 'rosa', usa el mismo)
 let currentEquipoData = diccionarios[idEquipo] || diccionarios["verde"];
 
 // Escucha los clicks en los botones de colores
 document.querySelectorAll('.btn-color').forEach(btn => {
     btn.addEventListener('click', (e) => {
+        // MODIFICACIÓN ACÁ: Si ya había 4 colores ingresados, borramos todo
+        // para que puedan ingresar el primer color del nuevo intento.
+        if(secuenciaActual.length === 4) {
+            secuenciaActual = [];
+            const msj = document.getElementById('mensaje-feedback');
+            if (frasesEncontradas.size !== 5) {
+                msj.innerText = "";
+            }
+        }
+
         if(secuenciaActual.length < 4) {
             const colorId = e.target.getAttribute('data-color');
             secuenciaActual.push(colorId);
@@ -245,12 +254,9 @@ function verificarSecuencia() {
         msj.innerText = "CÓDIGO INCORRECTO. INTENTEN DE NUEVO.";
     }
     
-    // Reiniciar secuencia después de un pequeño tiempo (2.5 segundos)
-    setTimeout(() => {
-        secuenciaActual = [];
-        actualizarIndicadores();
-        if (frasesEncontradas.size !== 5) msj.innerText = "";
-    }, 2500);
+    // Eliminamos el setTimeOut por completo.
+    // El estado (los circulitos pintados y el texto) queda visible infinitamente.
+    // Solo se borra cuando tocan un botón de nuevo.
 }
 
 function revelarFrase(texto) {
