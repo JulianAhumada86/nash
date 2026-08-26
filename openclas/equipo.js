@@ -4,14 +4,14 @@ import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebase
 
 // 2. Configuración
 const firebaseConfig = {
-  apiKey: "AIzaSyCGKEwaP2xfGDnRsh3ifF0_semXhom7CQw",
-  authDomain: "prueba-ade69.firebaseapp.com",
-  databaseURL: "https://prueba-ade69-default-rtdb.firebaseio.com",
-  projectId: "prueba-ade69",
-  storageBucket: "prueba-ade69.firebasestorage.app",
-  messagingSenderId: "99537890843",
-  appId: "1:99537890843:web:7ef1ae9406f420534652be",
-  measurementId: "G-JWW4H4RYNC"
+    apiKey: "AIzaSyCGKEwaP2xfGDnRsh3ifF0_semXhom7CQw",
+    authDomain: "prueba-ade69.firebaseapp.com",
+    databaseURL: "https://prueba-ade69-default-rtdb.firebaseio.com",
+    projectId: "prueba-ade69",
+    storageBucket: "prueba-ade69.firebasestorage.app",
+    messagingSenderId: "99537890843",
+    appId: "1:99537890843:web:7ef1ae9406f420534652be",
+    measurementId: "G-JWW4H4RYNC"
 };
 
 // 3. Inicializar DB
@@ -30,33 +30,33 @@ if (elNombre) {
     elNombre.innerText = `AGENTE: EQUIPO ${idEquipo.toUpperCase()}`;
 }
 
-// 5. Matriz de rotación y misiones de Prompting (Estación 3) por equipo (4 por equipo)
+// 5. Matriz de rotación y misiones de Prompting
 const rotaciones = {
     "verde": { 
         "fase1": 1, "fase2": 2, "fase3": 3, 
         "misiones": [
-            "Messi con la camiseta de Boca tomando mate en la luna",
-            "Un perro astronauta bailando cumbia en Marte",
-            "Un robot gigante cocinando pizzas en el Obelisco",
-            "Un gato ninja surfeando sobre un arcoíris"
+            "MESSI CON LA CAMISETA DE BOCA TOMANDO MATE EN LA LUNA",
+            "UN PERRO ASTRONAUTA BAILANDO CUMBIA EN MARTE",
+            "UN ROBOT GIGANTE COCINANDO PIZZAS EN EL OBELISCO",
+            "UN GATO NINJA SURFEANDO SOBRE UN ARCOÍRIS"
         ]
     }, 
     "azul": { 
         "fase1": 2, "fase2": 3, "fase3": 1, 
         "misiones": [
-            "Spiderman comiendo una empanada sobre el Obelisco",
-            "Batman andando en monopatín por la Cordillera de los Andes",
-            "Un pingüino con bufanda tomando un helado en la playa",
-            "Un auto volador hecho de caramelos y chocolate"
+            "SPIDERMAN COMIENDO UNA EMPANADA SOBRE EL OBELISCO",
+            "BATMAN ANDANDO EN MONOPATÍN POR LA CORDILLERA DE LOS ANDES",
+            "UN PINGÜINO CON BUFANDA TOMANDO UN HELADO EN LA PLAYA",
+            "UN AUTO VOLADOR HECHO DE CARAMELOS Y CHOCOLATE"
         ]
     }, 
     "fucsia": { 
         "fase1": 3, "fase2": 1, "fase3": 2, 
         "misiones": [
-            "Un dinosaurio con anteojos de sol manejando un auto de carreras",
-            "Un león con traje de superhéroe volando por la ciudad",
-            "Un oso panda tocando la guitarra eléctrica en un concierto",
-            "Una nave espacial con forma de hamburguesa llegando a la Tierra"
+            "UN DINOSAURIO CON ANTEOJOS DE SOL MANEJANDO UN AUTO DE CARRERAS",
+            "UN LEÓN CON TRAJE DE SUPERHÉROE VOLANDO POR LA CIUDAD",
+            "UN OSO PANDA TOCANDO LA GUITARRA ELÉCTRICA EN UN CONCIERTO",
+            "UNA NAVE ESPACIAL CON FORMA DE HAMBURGUESA LLEGANDO A LA TIERRA"
         ]
     }
 };
@@ -95,10 +95,9 @@ onValue(referenciaGlobal, (snapshot) => {
         if (divEspera) {
             divEspera.style.display = 'block';
             divEspera.innerHTML = faseActualGlobal === 'intro' 
-                ? "<h2>¡Prepárense Agentes!</h2><p>Miren la pantalla principal para recibir las instrucciones de la misión central.</p>"
-                : "<h2>¡Misión Cumplida!</h2><p>Vuelvan a la base central con sus robots para La Fábrica de Inventos Imposibles.</p>";
+                ? "<h2>¡PREPÁRENSE AGENTES!</h2><p>MIREN LA PANTALLA PRINCIPAL PARA RECIBIR LAS INSTRUCCIONES.</p>"
+                : "<h2>¡MISIÓN CUMPLIDA!</h2><p>VUELVAN A LA BASE CENTRAL CON SUS ROBOTS.</p>";
         }
-            
     } else if (['fase1', 'fase2', 'fase3', '1', '2', '3'].includes(faseActualGlobal)) {
         const claveFase = faseActualGlobal.startsWith('fase') ? faseActualGlobal : `fase${faseActualGlobal}`;
         const datosEquipo = rotaciones[idEquipo] || rotaciones["verde"];
@@ -106,14 +105,13 @@ onValue(referenciaGlobal, (snapshot) => {
         if (datosEquipo) {
             const actividadAsignada = datosEquipo[claveFase];
             
-            // Si la actividad asignada es la Estación 3, renderizamos las 4 misiones
             if (actividadAsignada === 3) {
                 const contMisiones = document.getElementById('contenedor-misiones');
                 if (contMisiones && datosEquipo.misiones) {
                     contMisiones.innerHTML = datosEquipo.misiones.map((m, i) => `
                         <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; border-left: 4px solid #ff007f;">
-                            <strong style="color: #ff99cc; display: block; margin-bottom: 5px; text-align: center;">Opcion ${i + 1}:</strong>
-                            <span style="color: #ffffff; font-size: 1.1rem;display: block; text-align: center;">${m}</span>
+                            <strong style="color: #ff99cc; display: block; margin-bottom: 5px; text-align: center;">OPCIÓN ${i + 1}:</strong>
+                            <span style="color: #ffffff; font-size: 1.1rem;display: block; text-align: center; text-transform: uppercase;">${m}</span>
                         </div>
                     `).join('');
                 }
@@ -126,57 +124,146 @@ onValue(referenciaGlobal, (snapshot) => {
     }
 });
 
-// 7. Lista Única de Palabras Correctas para la Estación 1
-const PALABRAS_CORRECTAS = [
-    "AMOR", 
-    "PIEL", 
-    "HUMOR", 
-    "OREJA", 
-    "AMABILIDAD"
-];
-
-function limpiarTexto(texto) {
-    return texto.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll(/\s/g, "");
-}
-
-// 8. Event Listener para Validaciones
-document.addEventListener('click', (e) => {
-    // Verificación Estación 1 (5 palabras individuales)
-    if (e.target && e.target.id === 'btn-verificar') {
-        let todasCorrectas = true;
-
-        for (let i = 1; i <= 5; i++) {
-            const input = document.getElementById(`input-p${i}`);
-            const feedback = document.getElementById(`feedback-p${i}`);
-            
-            if (!input || !feedback) continue;
-
-            const valorIngresado = limpiarTexto(input.value);
-            const palabraCorrecta = limpiarTexto(PALABRAS_CORRECTAS[i - 1]);
-
-            if (valorIngresado === palabraCorrecta && valorIngresado !== "") {
-                input.style.borderColor = "#00ff66";
-                feedback.style.color = "#00ff66";
-                feedback.innerText = "✓ Correcto";
-            } else {
-                input.style.borderColor = "#ff3355";
-                feedback.style.color = "#ff3355";
-                feedback.innerText = "✗ Incorrecto";
-                todasCorrectas = false;
-            }
+// 7. LÓGICA DE ESTACIÓN 1 (DECODIFICADOR CON COLORES)
+const diccionarios = {
+    verde: {
+        real: {
+            "1-5-8-9": "EL COHETE VUELA MUY ALTO 🚀",
+            "3-7-1-5": "MARTE ES UN PLANETA ROJO 🚜",
+            "5-9-3-7": "EL TRANSBORDADOR VIAJA AL ESPACIO 🛸",
+            "7-1-5-9": "EL SATÉLITE DA VUELTAS LA TIERRA 🛰️",
+            "9-3-7-1": "LA CÁPSULA CAYÓ EN EL AGUA 🌊"
+        },
+        ia: {
+            "2-6-10-4": "LOS AUTOS NO VUELAN EN SATURNO 🚗",
+            "4-8-2-6": "EL TREN NO VIAJA A LA LUNA 🚂",
+            "6-10-4-8": "EL CAMIÓN DE HELADOS NO ES DE CRISTAL 🍦",
+            "8-2-6-10": "LOS PIRATAS NO NAVEGAN EN EL ESPACIO 🏴‍☠️",
+            "10-4-8-2": "LA BICICLETA NO TIENE COHETES 🚲"
         }
-
-        const resultadoP = document.getElementById('resultado-secreto');
-        if (todasCorrectas) {
-            resultadoP.style.color = "#00ff66";
-            resultadoP.innerText = "¡EXCELENTE! Descifraron todas las palabras.";
-            marcarFaseCompletada();
-        } else {
-            resultadoP.style.color = "#ff3355";
-            resultadoP.innerText = "Revisen las palabras marcadas en rojo.";
+    },
+    azul: {
+        real: {
+            "1-7-3-9": "EL ROBOT TRABAJA EN LA MESA 🤖",
+            "3-9-5-1": "EL BRAZO ROBÓTICO ARREGLA LA NAVE 🦾",
+            "5-1-7-3": "EL ASTRONAUTA USA TRAJE BLANCO 🧑‍🚀",
+            "7-3-9-5": "LA BOTA PISÓ LA LUNA 👣",
+            "9-5-1-7": "EL PANEL SOLAR TOMA LUZ DEL SOL ☀️"
+        },
+        ia: {
+            "2-8-4-10": "EL ROBOT NO ES DE GELATINA 🍮",
+            "4-10-6-2": "LAS CASAS NO SON HAMBURGUESAS 🍔",
+            "6-2-8-4": "EL SOL NO TIENE CARITA ☀️",
+            "8-4-10-6": "LA BASE NO ES DE CHOCOLATE 🍫",
+            "10-6-2-8": "EL ALIEN NO TOCA LA GUITARRA 🎸"
+        }
+    },
+    fucsia: {
+        real: {
+            "1-3-8-10": "LAIKA VIAJÓ AL ESPACIO 🐶",
+            "1-5-7-9": "LAS PLANTAS CRECEN EN LA NAVE 🌱",
+            "5-7-9-1": "EL PEZ NADA EN EL ESPACIO 🐟",
+            "3-5-8-10": "EL MONO USÓ UN CASCO 🐒",
+            "7-9-1-3": "EL MUSGO VIVE EN LA NAVE 🌿"
+        },
+        ia: {
+            "2-4-6-8": "EL GATO NO TIENE ALAS 🐱",
+            "4-6-8-10": "LOS CARAMELOS NO CRECEN EN PLANTAS 🍬",
+            "6-8-10-2": "EL DINOSAURIO NO VIVE EN LA LUNA 🦖",
+            "8-10-2-4": "EL UNICORNIO ES UN DIBUJO 🦄",
+            "10-2-4-6": "EL ÁRBOL NO ES DE QUESO 🧀"
         }
     }
+};
 
+// Mapeo de IDs a los colores hexadecimales para los indicadores
+const mapColores = {
+    "1": "#FFD700", "2": "#800080", "3": "#8B4513", "4": "#000000",
+    "5": "#FFFFFF", "6": "#FFA500", "7": "#00BFFF", "8": "#FF0000",
+    "9": "#0000FF", "10": "#008000"
+};
+
+let secuenciaActual = [];
+let frasesEncontradas = new Set();
+// Obtiene el diccionario del equipo actual (si es 'fucsia' o 'rosa', usa el mismo)
+let currentEquipoData = diccionarios[idEquipo] || diccionarios["verde"];
+
+// Escucha los clicks en los botones de colores
+document.querySelectorAll('.btn-color').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        if(secuenciaActual.length < 4) {
+            const colorId = e.target.getAttribute('data-color');
+            secuenciaActual.push(colorId);
+            actualizarIndicadores();
+            
+            if(secuenciaActual.length === 4) {
+                verificarSecuencia();
+            }
+        }
+    });
+});
+
+function actualizarIndicadores() {
+    const circulos = document.querySelectorAll('.circulo');
+    circulos.forEach((circ, index) => {
+        if(index < secuenciaActual.length) {
+            circ.style.backgroundColor = mapColores[secuenciaActual[index]];
+            circ.style.border = "2px solid #fff";
+        } else {
+            circ.style.backgroundColor = "transparent";
+            circ.style.border = "2px dashed #00f3ff";
+        }
+    });
+}
+
+function verificarSecuencia() {
+    const key = secuenciaActual.join('-');
+    const msj = document.getElementById('mensaje-feedback');
+    
+    if(currentEquipoData.real[key]) {
+        if(!frasesEncontradas.has(key)) {
+            frasesEncontradas.add(key);
+            revelarFrase(currentEquipoData.real[key]);
+            msj.style.color = "#00ff66";
+            msj.innerText = "¡FRASE REAL ENCONTRADA!";
+            
+            // Si encontró las 5, completa la fase
+            if(frasesEncontradas.size === 5) {
+                document.getElementById('resultado-secreto').style.color = "#00ff66";
+                document.getElementById('resultado-secreto').innerText = "¡EXCELENTE! DESCIFRARON TODAS LAS PALABRAS.";
+                marcarFaseCompletada();
+            }
+        } else {
+            msj.style.color = "#ffff00";
+            msj.innerText = "YA ENCONTRARON ESTA FRASE. ¡BUSQUEN OTRA!";
+        }
+    } else if(currentEquipoData.ia[key]) {
+        msj.style.color = "#ff007f";
+        msj.innerText = "¡CUIDADO! " + currentEquipoData.ia[key] + " (ES MENTIRA DE LA IA 🤖)";
+    } else {
+        msj.style.color = "#ff3355";
+        msj.innerText = "CÓDIGO INCORRECTO. INTENTEN DE NUEVO.";
+    }
+    
+    // Reiniciar secuencia después de un pequeño tiempo (2.5 segundos)
+    setTimeout(() => {
+        secuenciaActual = [];
+        actualizarIndicadores();
+        if (frasesEncontradas.size !== 5) msj.innerText = "";
+    }, 2500);
+}
+
+function revelarFrase(texto) {
+    const index = frasesEncontradas.size - 1;
+    const slot = document.getElementById('slot-' + index);
+    if(slot) {
+        slot.innerText = (index + 1) + ". " + texto;
+        slot.classList.add('revelada');
+    }
+}
+
+// 8. Event Listener para Estación 2
+document.addEventListener('click', (e) => {
     // Verificación Estación 2 (Ruta IKO A->B->C)
     if (e.target && e.target.id === 'btn-bailar') {
         const resultadoP2 = document.getElementById('resultado-bailar');
@@ -184,11 +271,11 @@ document.addEventListener('click', (e) => {
         
         if (inputBailar === "BAILAR" || inputBailar === "IKO2040" || inputBailar === "ABC") {
             resultadoP2.style.color = "#00ff66";
-            resultadoP2.innerText = "¡INCREÍBLE! El robot IKO llegó a la meta.";
+            resultadoP2.innerText = "¡INCREÍBLE! EL ROBOT IKO LLEGÓ A LA META.";
             marcarFaseCompletada();
         } else {
             resultadoP2.style.color = "#ff3355";
-            resultadoP2.innerText = "Código incorrecto. ¡Asegúrense de esquivar los obstáculos!";
+            resultadoP2.innerText = "CÓDIGO INCORRECTO. ¡ASEGÚRENSE DE ESQUIVAR LOS OBSTÁCULOS!";
         }
     }
 });

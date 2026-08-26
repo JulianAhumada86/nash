@@ -7,8 +7,8 @@
     padding: 0;
 }
 .emoji {
-      font-family: 'Noto Color Emoji', sans-serif;
-    }
+    font-family: 'Noto Color Emoji', sans-serif;
+}
 body {
     font-family: 'Courier New', Courier, monospace;
     background-color: #090412; /* Fondo índigo/morado hiper oscuro */
@@ -51,12 +51,14 @@ h1 {
     margin: 5px 0;
     width: 100%;
     text-align: center;
+    text-transform: uppercase;
 }
 
 p {
     font-size: 1.5rem;
     color: #e0b3ff; /* Lila claro para excelente legibilidad */
     text-align: center;
+    text-transform: uppercase;
 }
 
 /* ==========================================
@@ -139,19 +141,19 @@ p {
     white-space: nowrap;
 }
 
-/* Equipo Verde: Verde Neón */
+/* Equipo Verde */
 #status-verde, .status-verde {
     color: #00ff66;
     text-shadow: 0 0 12px rgba(0, 255, 102, 0.8);
 }
 
-/* Equipo Fucsia: Fucsia Neón */
+/* Equipo Fucsia */
 #status-fucsia, .status-fucsia {
     color: #ff007f;
     text-shadow: 0 0 12px rgba(255, 0, 127, 0.8);
 }
 
-/* Equipo Azul: Cian Neón (Súper luminoso sobre fondo morado) */
+/* Equipo Azul */
 #status-azul, .status-azul {
     color: #00f3ff;
     text-shadow: 0 0 12px rgba(0, 243, 255, 0.85);
@@ -169,12 +171,14 @@ p {
     text-align: left;
     max-width: 800px;
     margin: 0 auto;
+    width: 100%;
 }
 
 .estacion-card h2 {
     text-align: center;
     margin-bottom: 15px;
     color: #00ff66; /* Verde Neón */
+    text-transform: uppercase;
 }
 
 .instruccion-principal {
@@ -217,104 +221,74 @@ p {
     margin-top: 15px;
 }
 
-
-/* Layout para la Estación 1 */
-.grid-palabras {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    max-width: 650px;
-    margin: 20px auto 0 auto;
-    padding: 0 10px;
-}
-
-.bloque-palabra {
+/* ==========================================
+   DECODIFICADOR ESPACIAL - ESTACIÓN 1 (NUEVA LÓGICA)
+   ========================================== */
+.botonera-colores {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-/* Fuerza al elemento 5 a ocupar ambas columnas y centrarse */
-.palabra-centrada {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 50%; /* Alinea el ancho con las cajas superiores */
-}
-
-/* Estilos de los inputs y emojis */
-.emojis-display {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
-}
-
-.input-palabra {
-    padding: 10px;
-    font-size: 1rem;
-    width: 100%;
-    max-width: 260px;
-    border-radius: 8px;
-    border: 2px solid #00ff66;
-    background: rgba(0, 0, 0, 0.4);
-    color: #fff;
-    text-align: center;
-    text-transform: uppercase;
-    font-family: inherit;
-    box-sizing: border-box;
-}
-
-.feedback-span {
-    display: block;
-    font-weight: bold;
-    margin-top: 4px;
-    min-height: 20px;
-}
-
-.btn-estacion1 {
-    padding: 12px 24px;
-    font-size: 1.1rem;
-    background: #00ff66;
-    color: #090412;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
-}
-
-/* Ajuste responsivo para celulares o pantallas chicas */
-@media (max-width: 500px) {
-    .grid-palabras {
-        grid-template-columns: 1fr; /* Pasa a 1 columna en mobile */
-    }
-    .palabra-centrada {
-        grid-column: auto;
-        width: 100%;
-    }
-}
-
-/* Contenedor de la galería de imágenes */
-.fotos-display {
-    display: flex;
-    flex-wrap: wrap; /* Si son muchas fotos (como en P5), se acomodan abajo sin romperse */
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    gap: 6px; /* Espaciado entre fotos */
-    margin-bottom: 8px;
-    width: 100%;
-    min-height: 48px; /* Mantiene la altura visual */
+    gap: 15px;
+    margin-top: 20px;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* Estilo de cada miniatura de imagen */
-.foto-miniatura {
+.btn-color {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-color:active {
+    transform: scale(0.9);
+}
+
+.indicador-secuencia {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.circulo {
     width: 40px;
     height: 40px;
-    object-fit: cover; /* Recorta proporcionalmente la imagen */
-    border-radius: 6px;
-    background-color: rgba(0, 0, 0, 0);
+    border-radius: 50%;
+    border: 2px dashed #00f3ff;
+    background-color: transparent;
+    transition: background-color 0.3s;
 }
 
-/* Ajuste específico para la Palabra 5 si tiene 10 imágenes */
-.palabra-centrada .fotos-display {
-    max-width: 320px; /* Limita el ancho para que se agrupen ordenadamente en 2 filas */
+.frases-reveladas {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.slot-frase {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #555;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: #ccc;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.5s ease;
+}
+
+.slot-frase.revelada {
+    border-color: #00ff66;
+    color: #fff;
+    background: rgba(0, 255, 102, 0.15);
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
 }
