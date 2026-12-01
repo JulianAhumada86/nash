@@ -47,11 +47,9 @@ export const SCENES = [
     group: "loop",
     type: "sequence",
     items: [
-      "videos/Picapiedras/video1.mp4",
-      "videos/Picapiedras/video2.mp4",
-      "videos/Picapiedras/video3.mp4",
-      "videos/Picapiedras/video4.mp4",
-      "videos/Picapiedras/video5.mp4"
+      "videos/Picapiedras/1.mp4",
+      "videos/Picapiedras/2.mp4",
+      "videos/Picapiedras/3.mp4"
     ],
     loop: true,
     freezeAtEnd: false
@@ -111,7 +109,6 @@ export const SCENES = [
     label: "investigadores", 
     group: "loop", 
     type: "sequence", 
-
     items: [
       "videos/Detectives/video1.mp4",
       "videos/Detectives/video1.mp4",
