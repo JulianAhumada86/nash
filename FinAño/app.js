@@ -19,9 +19,10 @@ let standbyVideo = videoB;
 let currentSceneIndex = -1;
 let lastTs = null;
 let isTransitioning = false;
-let pendingSceneIndex = null;
+let pendingAction = null;
 let isMuted = true;
 let sequenceStepIndex = 0;
+let photoVideoPhase = "idle"; // "start" | "playing" | "end" | "idle"
 
 videoA.muted = isMuted;
 videoB.muted = isMuted;
@@ -31,6 +32,10 @@ function getAllSceneUrls() {
   for (const scene of SCENES) {
     if (scene.type === "sequence" && Array.isArray(scene.items)) {
       urls.push(...scene.items);
+    } else if (scene.type === "photo_video_photo") {
+      if (scene.startImage) urls.push(scene.startImage);
+      if (scene.videoSrc) urls.push(scene.videoSrc);
+      if (scene.endImage) urls.push(scene.endImage);
     } else if (scene.src) {
       urls.push(scene.src);
     }
@@ -68,20 +73,45 @@ async function updateCacheCounter() {
   cacheText.textContent = `Caché local: ${cachedCount} / ${urls.length} archivos guardados`;
 }
 
-function preloadNextScene(index) {
-  const next = SCENES[index + 1];
-  if (!next) return;
-  const targetSrc = next.type === "sequence" && Array.isArray(next.items) ? next.items[0] : next.src;
-  if (!targetSrc) return;
-
-  if (next.type === "image") {
+function preloadImageDecoded(src) {
+  if (!src) return Promise.resolve();
+  return new Promise((resolve) => {
     const img = new Image();
-    img.src = targetSrc;
+    img.onload = () => {
+      if (typeof img.decode === "function") {
+        img.decode().then(resolve).catch(resolve);
+      } else {
+        resolve();
+      }
+    };
+    img.onerror = resolve;
+    img.src = src;
+  });
+}
+
+function preloadAsset(src, type) {
+  if (!src) return;
+  if (type === "image") {
+    preloadImageDecoded(src);
   } else {
     const probe = document.createElement("video");
     probe.preload = "auto";
-    probe.src = targetSrc;
+    probe.src = src;
     probe.load();
+  }
+}
+
+function preloadNextScene(index) {
+  const next = SCENES[index + 1];
+  if (!next) return;
+  if (next.type === "sequence" && Array.isArray(next.items)) {
+    preloadAsset(next.items[0], "video");
+  } else if (next.type === "photo_video_photo") {
+    preloadAsset(next.startImage, "image");
+    preloadAsset(next.videoSrc, "video");
+    preloadAsset(next.endImage, "image");
+  } else if (next.src) {
+    preloadAsset(next.src, next.type);
   }
 }
 
@@ -103,7 +133,6 @@ function waitTransitionEnd(el, fallbackMs) {
   });
 }
 
-// Espera a que el video tenga al menos el primer frame decodificado para no mostrar negro
 function waitVideoFrameReady(vid, timeoutMs = 1500) {
   return new Promise((resolve) => {
     if (vid.readyState >= 2) {
@@ -131,7 +160,6 @@ function swapVideos() {
   standbyVideo = prev;
 }
 
-// Prepara el video en standbyVideo sin mostrarlo hasta que esté listo
 async function prepareVideoOnStandby(src, shouldLoop) {
   standbyVideo.pause();
   standbyVideo.loop = Boolean(shouldLoop);
@@ -160,6 +188,15 @@ function showStandbyVideo() {
   activeVideo.classList.add("active");
 }
 
+function showImage(src) {
+  videoA.pause();
+  videoB.pause();
+  videoA.classList.remove("active");
+  videoB.classList.remove("active");
+  imageEl.src = src;
+  imageEl.classList.add("active");
+}
+
 function hideAllMedia() {
   videoA.pause();
   videoB.pause();
@@ -170,19 +207,33 @@ function hideAllMedia() {
 
 async function applySceneMedia(scene) {
   sequenceStepIndex = 0;
+  photoVideoPhase = "idle";
 
   if (!scene || !scene.type) {
     hideAllMedia();
     return;
   }
 
+  if (scene.type === "photo_video_photo") {
+    photoVideoPhase = "start";
+    if (scene.startImage) {
+      await preloadImageDecoded(scene.startImage);
+      showImage(scene.startImage);
+    } else {
+      hideAllMedia();
+    }
+    if (scene.videoSrc) {
+      await prepareVideoOnStandby(scene.videoSrc, false);
+    }
+    if (scene.endImage) {
+      preloadImageDecoded(scene.endImage);
+    }
+    return;
+  }
+
   if (scene.type === "image" && scene.src) {
-    videoA.pause();
-    videoB.pause();
-    videoA.classList.remove("active");
-    videoB.classList.remove("active");
-    imageEl.src = scene.src;
-    imageEl.classList.add("active");
+    await preloadImageDecoded(scene.src);
+    showImage(scene.src);
     return;
   }
 
@@ -202,7 +253,13 @@ async function applySceneMedia(scene) {
 
 async function startActiveVideo() {
   const scene = SCENES[currentSceneIndex];
-  if (!scene || (scene.type !== "video" && scene.type !== "sequence")) return;
+  if (!scene) return;
+  const isVideoScene =
+    scene.type === "video" ||
+    scene.type === "sequence" ||
+    (scene.type === "photo_video_photo" && photoVideoPhase === "playing");
+
+  if (!isVideoScene) return;
 
   activeVideo.muted = isMuted;
   try {
@@ -216,11 +273,57 @@ async function startActiveVideo() {
   }
 }
 
+// Cambio directo sin fade a negro para no pestañear entre foto -> animación -> foto
+async function triggerPhotoVideoAnimation() {
+  const scene = SCENES[currentSceneIndex];
+  if (!scene || scene.type !== "photo_video_photo" || !scene.videoSrc) return;
+
+  isTransitioning = true;
+  photoVideoPhase = "playing";
+  statusText.textContent = `Escena activa: ${scene.label} · Reproduciendo animación`;
+
+  await prepareVideoOnStandby(scene.videoSrc, false);
+  showStandbyVideo();
+  await startActiveVideo();
+
+  isTransitioning = false;
+  flushPendingAction();
+}
+
+async function finishPhotoVideoToEndImage() {
+  const scene = SCENES[currentSceneIndex];
+  if (!scene || scene.type !== "photo_video_photo") return;
+
+  isTransitioning = true;
+  photoVideoPhase = "end";
+
+  if (scene.endImage) {
+    await preloadImageDecoded(scene.endImage);
+    showImage(scene.endImage);
+  } else {
+    hideAllMedia();
+  }
+
+  isTransitioning = false;
+  flushPendingAction();
+}
+
+function flushPendingAction() {
+  if (!pendingAction) return;
+  const next = pendingAction;
+  pendingAction = null;
+  if (next.type === "scene") {
+    transitionToScene(next.index);
+  } else if (next.type === "trigger") {
+    triggerPhotoVideoAnimation();
+  }
+}
+
 async function transitionToScene(index) {
   if (index < 0 || index >= SCENES.length) return;
 
   if (isTransitioning) {
-    pendingSceneIndex = index;
+    pendingAction = { type: "scene", index };
     return;
   }
 
@@ -229,31 +332,20 @@ async function transitionToScene(index) {
   currentSceneIndex = index;
   statusText.textContent = `Escena activa: ${scene.label}`;
 
-  // 1. Fade a negro
   fadeEl.classList.add("is-black");
   await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
 
-  // 2. Preparar contenido sin pestañeo y precargar siguiente
   await applySceneMedia(scene);
   preloadNextScene(index);
   updateCacheCounter();
 
-  // 3. Fade desde negro
   fadeEl.classList.remove("is-black");
   await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
 
-  // 4. Recién al terminar el fade arranca el video
   await startActiveVideo();
 
   isTransitioning = false;
-
-  if (pendingSceneIndex !== null && pendingSceneIndex !== currentSceneIndex) {
-    const nextIdx = pendingSceneIndex;
-    pendingSceneIndex = null;
-    transitionToScene(nextIdx);
-  } else {
-    pendingSceneIndex = null;
-  }
+  flushPendingAction();
 }
 
 async function handleVideoEnded(sourceVideoEl) {
@@ -261,6 +353,13 @@ async function handleVideoEnded(sourceVideoEl) {
 
   const scene = SCENES[currentSceneIndex];
   if (!scene) return;
+
+  if (scene.type === "photo_video_photo") {
+    if (photoVideoPhase === "playing") {
+      await finishPhotoVideoToEndImage();
+    }
+    return;
+  }
 
   if (scene.type === "sequence" && Array.isArray(scene.items) && scene.items.length > 0) {
     const nextStep = sequenceStepIndex + 1;
@@ -310,7 +409,7 @@ btnGoLive.addEventListener("click", async () => {
   } catch (_) {}
   if (currentSceneIndex >= 0) {
     const scene = SCENES[currentSceneIndex];
-    if (scene && (scene.type === "video" || scene.type === "sequence")) {
+    if (scene && (scene.type === "video" || scene.type === "sequence" || photoVideoPhase === "playing")) {
       activeVideo.muted = isMuted;
       activeVideo.play().catch(() => {});
     }
@@ -335,10 +434,24 @@ onValue(
       statusText.textContent = "Conectado a Firebase · Esperando primera escena desde el teléfono";
       return;
     }
-    if (data.ts && data.ts === lastTs && data.sceneIndex === currentSceneIndex) {
+    if (data.ts && data.ts === lastTs) {
       return;
     }
     lastTs = data.ts || Date.now();
+
+    if (data.action === "trigger") {
+      if (data.sceneIndex !== currentSceneIndex) {
+        transitionToScene(data.sceneIndex);
+        return;
+      }
+      if (isTransitioning) {
+        pendingAction = { type: "trigger" };
+      } else {
+        triggerPhotoVideoAnimation();
+      }
+      return;
+    }
+
     transitionToScene(data.sceneIndex);
   },
   () => {

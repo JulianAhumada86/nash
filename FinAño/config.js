@@ -12,111 +12,173 @@ export const CHANNEL_PATH = "acto_viernes/estado";
 export const FADE_DURATION_MS = 450;
 
 export const SCENES = [
-  // 1 · Introducción (por definir)
-  { id: "intro", label: "01 · Introducción", group: "intro", type: null, src: "", loop: false, freezeAtEnd: false },
-
-  // 2 · Bucle 1 -> 1) Bichos
-  { id: "loop-1", label: "Bichos", group: "loop", type: "video", src: "videos/Bichos/todo.mp4", loop: true, freezeAtEnd: false },
-
-  // 3 · No Bucle 1 (por definir)
-  { id: "noloop-1", label: "03 · No Bucle 1", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
-
-  // 4 · Bucle 2 -> 2) Duendes (video1 -> video2 -> video1 -> video3 en bucle)
+  // 0 · Introducción
   {
-    id: "loop-2",
+    id: "intro",
+    label: "Introducción",
+    group: "intro",
+    type: "image",
+    src: "videos/intro.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 1 · Bichos (Bucle)
+  {
+    id: "loop-bichos",
+    label: "Bichos",
+    group: "loop",
+    type: "video",
+    src: "videos/bichos.mp4",
+    loop: true,
+    freezeAtEnd: false
+  },
+
+  // 2 · Comando: Hoja (Bichos)
+  {
+    id: "cmd-hoja",
+    label: "Hoja",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/0.jpg",
+    videoSrc: "videos/comando/rama.mp4",
+    endImage: "videos/comando/1.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 3 · Duendes (Bucle)
+  {
+    id: "loop-duendes",
     label: "Duendes",
     group: "loop",
-    type: "sequence",
-    items: [
-      "videos/Duendes/video1.mp4",
-      "videos/Duendes/video2.mp4",
-      "videos/Duendes/video1.mp4",
-      "videos/Duendes/video3.mp4"
-    ],
+    type: "video",
+    src: "videos/duendes.mp4",
     loop: true,
     freezeAtEnd: false
   },
 
-  // 5 · No Bucle 2 (por definir)
-  { id: "noloop-2", label: "05 · No Bucle 2", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
-
-  // 6 · Bucle 3 -> 3) Picapiedras (video1 -> video2 -> video3 -> video4 -> video5 en bucle)
+  // 4 · Comando: gorro (Duendes)
   {
-    id: "loop-3",
-    label: "Picapiedras",
+    id: "cmd-gorro",
+    label: "gorro",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/1.jpg",
+    videoSrc: "videos/comando/gorro.mp4",
+    endImage: "videos/comando/gorro.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 5 · PicaPiedras (Bucle)
+  {
+    id: "loop-picapiedras",
+    label: "PicaPiedras",
     group: "loop",
-    type: "sequence",
-    items: [
-      "videos/Picapiedras/1.mp4",
-      "videos/Picapiedras/2.mp4",
-      "videos/Picapiedras/3.mp4"
-    ],
+    type: "video",
+    src: "videos/picapiedras.mp4",
     loop: true,
     freezeAtEnd: false
   },
 
-  // 7 · No Bucle 3 (por definir)
-  { id: "noloop-3", label: "07 · No Bucle 3", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
-
-  // 8 · Bucle 4 -> 4) Piratas (video1 -> video2 -> video1 en bucle)
+  // 6 · Comando: hueso (Picapiedras)
   {
-    id: "loop-4",
+    id: "cmd-hueso",
+    label: "hueso",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/gorro.jpg",
+    videoSrc: "videos/comando/hueso.mp4",
+    endImage: "videos/comando/hueso.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 7 · Piratas (Bucle)
+  {
+    id: "loop-piratas",
     label: "Piratas",
     group: "loop",
     type: "sequence",
     items: [
-      "videos/Piratas/video1.mp4",
-      "videos/Piratas/video2.mp4",
-      "videos/Piratas/video1.mp4"
+      "videos/Piratas/Video1.mp4",
+      "videos/Piratas/Video2.mp4",
+      "videos/Piratas/Video1.mp4"
     ],
     loop: true,
     freezeAtEnd: false
   },
 
-  // 9 · No Bucle 4 (por definir)
-  { id: "noloop-4", label: "09 · No Bucle 4", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
-
-  // 10 · Bucle 5 -> 5) Científicos (a configurar)
-  { id: "loop-5", label: "Científicos", group: "loop", type: "video", src: "videos/cientificos/Cientificos.mp4", loop: true, freezeAtEnd: false },
-
-  // 11 · No Bucle 5 (por definir)
-  { id: "noloop-5", label: "11 · No Bucle 5", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
-
-  // 12 · Bucle 6 -> 6) Casa Fantasmas (a configurar)
-  // 12 · Bucle 6 -> 6) Casa Fantasmas (video1 -> video2 -> video3 -> video1 -> video4 en bucle)
+  // 8 · Comando: espada (Piratas)
   {
-    id: "loop-6",
-    label: "Casa Fantasmas",
+    id: "cmd-espada",
+    label: "espada",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/hueso.jpg",
+    videoSrc: "videos/comando/espada.mp4",
+    endImage: "videos/comando/espada.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 9 · Científicos (Bucle)
+  {
+    id: "loop-cientificos",
+    label: "Científicos",
     group: "loop",
-    type: "sequence",
-    items: [
-      "videos/Casa Fantasmas/video1.mp4",
-      "videos/Casa Fantasmas/video2.mp4",
-      "videos/Casa Fantasmas/video3.mp4",
-      "videos/Casa Fantasmas/video1.mp4",
-      "videos/Casa Fantasmas/video4.mp4"
-    ],
+    type: "video",
+    src: "videos/cientificos.mp4",
     loop: true,
     freezeAtEnd: false
   },
 
-  // 13 · No Bucle 6 (por definir)
-  { id: "noloop-6", label: "13 · No Bucle 6", group: "noloop", type: null, src: "", loop: false, freezeAtEnd: true },
+  // 10 · Comando: tubo de ensayo (Científicos)
+  {
+    id: "cmd-tubo",
+    label: "tubo de ensayo",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/espada.jpg",
+    videoSrc: "videos/comando/tubo.mp4",
+    endImage: "videos/comando/tubo.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
 
-  // 14 · 
-  { 
-    id: "loop-7", 
-    label: "investigadores", 
-    group: "loop", 
-    type: "sequence", 
-    items: [
-      "videos/Detectives/video1.mp4",
-      "videos/Detectives/video1.mp4",
-      "videos/Detectives/video2.mp4",
-      "videos/Detectives/video1.mp4"
-      
-    ], 
-    loop: false, 
-    freezeAtEnd: false 
-}
+  // 11 · Cazafantasmas (Bucle)
+  {
+    id: "loop-cazafantasmas",
+    label: "Cazafantasmas",
+    group: "loop",
+    type: "video",
+    src: "videos/caza.mp4",
+    loop: true,
+    freezeAtEnd: false
+  },
+
+  // 12 · Comando: fantasma (Cazafantasmas)
+  {
+    id: "cmd-fantasma",
+    label: "fantasma",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/tubo.jpg",
+    videoSrc: "videos/comando/fantasma.mp4",
+    endImage: "videos/comando/fantasma.jpg",
+    loop: false,
+    freezeAtEnd: false
+  },
+
+  // 13 · Investigadores (Al final)
+  {
+    id: "loop-investigadores",
+    label: "Investigadores",
+    group: "loop",
+    type: "video",
+    src: "videos/investigadores.mp4",
+    loop: true,
+    freezeAtEnd: true
+  }
 ];

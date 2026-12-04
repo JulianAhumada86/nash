@@ -17,6 +17,8 @@
       --loop-fg: #34d399;
       --noloop-tag: rgba(251, 191, 36, 0.16);
       --noloop-fg: #fbbf24;
+      --anim-bg: #2563eb;
+      --anim-fg: #ffffff;
     }
 
     * {
@@ -34,7 +36,7 @@
     }
 
     .topbar {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto 16px;
       padding: 14px 16px;
       border-radius: 14px;
@@ -56,23 +58,29 @@
     }
 
     .scene-list {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (min-width: 540px) {
+    @media (min-width: 560px) {
       .scene-list {
         grid-template-columns: 1fr 1fr;
       }
     }
 
+    .scene-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
     .scene-btn {
-      width: 100%;
+      flex: 1;
       text-align: left;
-      padding: 16px;
+      padding: 15px;
       border-radius: 14px;
       background: var(--card);
       color: var(--fg);
@@ -81,7 +89,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
       touch-action: manipulation;
     }
@@ -98,7 +106,7 @@
     }
 
     .scene-label {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.25;
     }
 
@@ -123,6 +131,28 @@
     .scene-btn.active .pill {
       background: rgba(9, 9, 11, 0.14);
       color: var(--fg-active);
+    }
+
+    .anim-btn {
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--anim-bg);
+      color: var(--anim-fg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .anim-btn:active {
+      transform: scale(0.97);
+    }
+
+    .anim-btn:hover {
+      opacity: 0.92;
     }
   </style>
 </head>

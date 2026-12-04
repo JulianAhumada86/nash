@@ -30,6 +30,7 @@ async function selectScene(index) {
     await set(stateRef, {
       sceneIndex: index,
       sceneId: scene.id,
+      action: "enter",
       ts: Date.now()
     });
     connStatus.textContent = `En pantalla: ${scene.label}`;
@@ -38,8 +39,31 @@ async function selectScene(index) {
   }
 }
 
+async function triggerAnimation(index) {
+  const scene = SCENES[index];
+  if (!scene) return;
+
+  highlightActiveButton(index);
+  connStatus.textContent = `Iniciando animación: ${scene.label}...`;
+
+  try {
+    await set(stateRef, {
+      sceneIndex: index,
+      sceneId: scene.id,
+      action: "trigger",
+      ts: Date.now()
+    });
+    connStatus.textContent = `Animación en curso: ${scene.label}`;
+  } catch (_) {
+    connStatus.textContent = "Error al iniciar la animación";
+  }
+}
+
 function buildButtons() {
   SCENES.forEach((scene, index) => {
+    const row = document.createElement("div");
+    row.className = "scene-row";
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "scene-btn";
@@ -56,7 +80,21 @@ function buildButtons() {
     btn.addEventListener("click", () => selectScene(index));
 
     buttons.push(btn);
-    buttonsContainer.appendChild(btn);
+    row.appendChild(btn);
+
+    if (scene.type === "photo_video_photo") {
+      const animBtn = document.createElement("button");
+      animBtn.type = "button";
+      animBtn.className = "anim-btn";
+      animBtn.textContent = "Iniciar animación";
+      animBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerAnimation(index);
+      });
+      row.appendChild(animBtn);
+    }
+
+    buttonsContainer.appendChild(row);
   });
 }
 
@@ -73,7 +111,10 @@ onValue(
     highlightActiveButton(data.sceneIndex);
     const scene = SCENES[data.sceneIndex];
     if (scene) {
-      connStatus.textContent = `En pantalla: ${scene.label}`;
+      connStatus.textContent =
+        data.action === "trigger"
+          ? `Animación en curso: ${scene.label}`
+          : `En pantalla: ${scene.label}`;
     }
   },
   () => {
