@@ -64,6 +64,10 @@ function preloadNextScene(index) {
     preloadAsset(next.startImage, "image");
     preloadAsset(next.videoSrc, "video");
     preloadAsset(next.endImage, "image");
+  } else if (next.type === "photo_video_loop") {
+    preloadAsset(next.startImage, "image");
+    preloadAsset(next.videoSrc, "video");
+    preloadAsset(next.endLoopVideo, "video");
   } else if (next.src) {
     preloadAsset(next.src, next.type);
   }
@@ -147,7 +151,10 @@ function showImage(src) {
   videoB.pause();
   videoA.classList.remove("active");
   videoB.classList.remove("active");
-  imageEl.src = src;
+  if (imageEl.getAttribute("data-src") !== src) {
+    imageEl.src = src;
+    imageEl.setAttribute("data-src", src);
+  }
   imageEl.classList.add("active");
 }
 
@@ -165,6 +172,23 @@ async function applySceneMedia(scene) {
 
   if (!scene || !scene.type) {
     hideAllMedia();
+    return;
+  }
+
+  if (scene.type === "photo_video_loop") {
+    photoVideoPhase = "start";
+    if (scene.startImage) {
+      await preloadImageDecoded(scene.startImage);
+      showImage(scene.startImage);
+    } else {
+      hideAllMedia();
+    }
+    if (scene.videoSrc) {
+      await prepareVideoOnStandby(scene.videoSrc, false);
+    }
+    if (scene.endLoopVideo) {
+      preloadAsset(scene.endLoopVideo, "video");
+    }
     return;
   }
 
@@ -211,7 +235,8 @@ async function startActiveVideo() {
   const isVideoScene =
     scene.type === "video" ||
     scene.type === "sequence" ||
-    (scene.type === "photo_video_photo" && photoVideoPhase === "playing");
+    (scene.type === "photo_video_photo" && photoVideoPhase === "playing") ||
+    (scene.type === "photo_video_loop" && (photoVideoPhase === "playing" || photoVideoPhase === "loop"));
 
   if (!isVideoScene) return;
 
@@ -229,18 +254,22 @@ async function startActiveVideo() {
 
 async function triggerPhotoVideoAnimation() {
   const scene = SCENES[currentSceneIndex];
-  if (!scene || scene.type !== "photo_video_photo" || !scene.videoSrc) return;
+  if (!scene) return;
 
-  isTransitioning = true;
-  photoVideoPhase = "playing";
-  statusText.textContent = `[${CANAL}] ${scene.label} · Animación`;
+  if ((scene.type === "photo_video_photo" || scene.type === "photo_video_loop") && scene.videoSrc) {
+    isTransitioning = true;
+    photoVideoPhase = "playing";
+    statusText.textContent = `[${CANAL}] ${scene.label} · Animación`;
 
-  await prepareVideoOnStandby(scene.videoSrc, false);
-  showStandbyVideo();
-  await startActiveVideo();
-
-  isTransitioning = false;
-  flushPendingAction();
+    try {
+      await prepareVideoOnStandby(scene.videoSrc, false);
+      showStandbyVideo();
+      await startActiveVideo();
+    } finally {
+      isTransitioning = false;
+      flushPendingAction();
+    }
+  }
 }
 
 async function finishPhotoVideoToEndImage() {
@@ -250,15 +279,17 @@ async function finishPhotoVideoToEndImage() {
   isTransitioning = true;
   photoVideoPhase = "end";
 
-  if (scene.endImage) {
-    await preloadImageDecoded(scene.endImage);
-    showImage(scene.endImage);
-  } else {
-    hideAllMedia();
+  try {
+    if (scene.endImage) {
+      await preloadImageDecoded(scene.endImage);
+      showImage(scene.endImage);
+    } else {
+      hideAllMedia();
+    }
+  } finally {
+    isTransitioning = false;
+    flushPendingAction();
   }
-
-  isTransitioning = false;
-  flushPendingAction();
 }
 
 function flushPendingAction() {
@@ -285,19 +316,21 @@ async function transitionToScene(index) {
   currentSceneIndex = index;
   statusText.textContent = `[${CANAL}] Escena: ${scene.label}`;
 
-  fadeEl.classList.add("is-black");
-  await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
+  try {
+    fadeEl.classList.add("is-black");
+    await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
 
-  await applySceneMedia(scene);
-  preloadNextScene(index);
+    await applySceneMedia(scene);
+    preloadNextScene(index);
 
-  fadeEl.classList.remove("is-black");
-  await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
+    fadeEl.classList.remove("is-black");
+    await waitTransitionEnd(fadeEl, FADE_DURATION_MS);
 
-  await startActiveVideo();
-
-  isTransitioning = false;
-  flushPendingAction();
+    await startActiveVideo();
+  } finally {
+    isTransitioning = false;
+    flushPendingAction();
+  }
 }
 
 async function handleVideoEnded(sourceVideoEl) {
@@ -305,6 +338,24 @@ async function handleVideoEnded(sourceVideoEl) {
 
   const scene = SCENES[currentSceneIndex];
   if (!scene) return;
+
+  if (scene.type === "photo_video_loop") {
+    if (photoVideoPhase === "playing" && scene.endLoopVideo) {
+      isTransitioning = true;
+      photoVideoPhase = "loop";
+      statusText.textContent = `[${CANAL}] ${scene.label} · Bucle`;
+
+      try {
+        await prepareVideoOnStandby(scene.endLoopVideo, true);
+        showStandbyVideo();
+        await startActiveVideo();
+      } finally {
+        isTransitioning = false;
+        flushPendingAction();
+      }
+    }
+    return;
+  }
 
   if (scene.type === "photo_video_photo") {
     if (photoVideoPhase === "playing") {
@@ -361,7 +412,13 @@ btnGoLive.addEventListener("click", async () => {
   } catch (_) {}
   if (currentSceneIndex >= 0) {
     const scene = SCENES[currentSceneIndex];
-    if (scene && (scene.type === "video" || scene.type === "sequence" || photoVideoPhase === "playing")) {
+    const isVideoScene =
+      scene &&
+      (scene.type === "video" ||
+        scene.type === "sequence" ||
+        (scene.type === "photo_video_photo" && photoVideoPhase === "playing") ||
+        (scene.type === "photo_video_loop" && (photoVideoPhase === "playing" || photoVideoPhase === "loop")));
+    if (isVideoScene) {
       activeVideo.muted = isMuted;
       activeVideo.play().catch(() => {});
     }
@@ -380,8 +437,10 @@ async function pollState() {
     if (!res.ok) throw new Error();
     const data = await res.json();
     if (typeof data.sceneIndex !== "number") return;
-    if (data.ts && data.ts === lastTs) return;
-    lastTs = data.ts || Date.now();
+
+    const incomingTs = typeof data.ts === "number" ? data.ts : 0;
+    if (incomingTs === lastTs) return;
+    lastTs = incomingTs;
 
     if (data.action === "trigger") {
       if (data.sceneIndex !== currentSceneIndex) {

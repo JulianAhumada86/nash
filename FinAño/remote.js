@@ -60,6 +60,9 @@ async function triggerAnimation(index) {
 }
 
 function buildButtons() {
+  buttonsContainer.innerHTML = "";
+  buttons.length = 0;
+
   SCENES.forEach((scene, index) => {
     const row = document.createElement("div");
     row.className = "scene-row";
@@ -82,7 +85,7 @@ function buildButtons() {
     buttons.push(btn);
     row.appendChild(btn);
 
-    if (scene.type === "photo_video_photo") {
+    if (scene.type === "photo_video_photo" || scene.type === "photo_video_loop") {
       const animBtn = document.createElement("button");
       animBtn.type = "button";
       animBtn.className = "anim-btn";

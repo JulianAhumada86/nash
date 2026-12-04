@@ -13,14 +13,17 @@ export const FADE_DURATION_MS = 450;
 
 export const SCENES = [
   // 0 · Introducción
+  // 0 · Introducción
   {
     id: "intro",
     label: "Introducción",
     group: "intro",
-    type: "image",
-    src: "videos/intro.jpg",
-    loop: false,
-    freezeAtEnd: true
+    type: "photo_video_loop",
+    startImage: "videos/nash.png",
+    videoSrc: "videos/nashAaulas.mp4",
+    endLoopVideo: "videos/aula.mp4",
+    loop: true,
+    freezeAtEnd: false
   },
 
   // 1 · Bichos (Bucle)

@@ -22,7 +22,7 @@ let isTransitioning = false;
 let pendingAction = null;
 let isMuted = true;
 let sequenceStepIndex = 0;
-let photoVideoPhase = "idle"; // "start" | "playing" | "end" | "idle"
+let photoVideoPhase = "idle"; // "start" | "playing" | "end" | "loop" | "idle"
 
 videoA.muted = isMuted;
 videoB.muted = isMuted;
@@ -36,6 +36,10 @@ function getAllSceneUrls() {
       if (scene.startImage) urls.push(scene.startImage);
       if (scene.videoSrc) urls.push(scene.videoSrc);
       if (scene.endImage) urls.push(scene.endImage);
+    } else if (scene.type === "photo_video_loop") {
+      if (scene.startImage) urls.push(scene.startImage);
+      if (scene.videoSrc) urls.push(scene.videoSrc);
+      if (scene.endLoopVideo) urls.push(scene.endLoopVideo);
     } else if (scene.src) {
       urls.push(scene.src);
     }
@@ -110,6 +114,10 @@ function preloadNextScene(index) {
     preloadAsset(next.startImage, "image");
     preloadAsset(next.videoSrc, "video");
     preloadAsset(next.endImage, "image");
+  } else if (next.type === "photo_video_loop") {
+    preloadAsset(next.startImage, "image");
+    preloadAsset(next.videoSrc, "video");
+    preloadAsset(next.endLoopVideo, "video");
   } else if (next.src) {
     preloadAsset(next.src, next.type);
   }
@@ -214,6 +222,23 @@ async function applySceneMedia(scene) {
     return;
   }
 
+  if (scene.type === "photo_video_loop") {
+    photoVideoPhase = "start";
+    if (scene.startImage) {
+      await preloadImageDecoded(scene.startImage);
+      showImage(scene.startImage);
+    } else {
+      hideAllMedia();
+    }
+    if (scene.videoSrc) {
+      prepareVideoOnStandby(scene.videoSrc, false);
+    }
+    if (scene.endLoopVideo) {
+      preloadAsset(scene.endLoopVideo, "video");
+    }
+    return;
+  }
+
   if (scene.type === "photo_video_photo") {
     photoVideoPhase = "start";
     if (scene.startImage) {
@@ -257,7 +282,8 @@ async function startActiveVideo() {
   const isVideoScene =
     scene.type === "video" ||
     scene.type === "sequence" ||
-    (scene.type === "photo_video_photo" && photoVideoPhase === "playing");
+    (scene.type === "photo_video_photo" && photoVideoPhase === "playing") ||
+    (scene.type === "photo_video_loop" && (photoVideoPhase === "playing" || photoVideoPhase === "loop"));
 
   if (!isVideoScene) return;
 
@@ -273,21 +299,23 @@ async function startActiveVideo() {
   }
 }
 
-// Cambio directo sin fade a negro para no pestañear entre foto -> animación -> foto
+// Cambio directo sin fade a negro para no pestañear entre foto -> animación -> foto/bucle
 async function triggerPhotoVideoAnimation() {
   const scene = SCENES[currentSceneIndex];
-  if (!scene || scene.type !== "photo_video_photo" || !scene.videoSrc) return;
+  if (!scene) return;
 
-  isTransitioning = true;
-  photoVideoPhase = "playing";
-  statusText.textContent = `Escena activa: ${scene.label} · Reproduciendo animación`;
+  if ((scene.type === "photo_video_photo" || scene.type === "photo_video_loop") && scene.videoSrc) {
+    isTransitioning = true;
+    photoVideoPhase = "playing";
+    statusText.textContent = `Escena activa: ${scene.label} · Reproduciendo animación`;
 
-  await prepareVideoOnStandby(scene.videoSrc, false);
-  showStandbyVideo();
-  await startActiveVideo();
+    await prepareVideoOnStandby(scene.videoSrc, false);
+    showStandbyVideo();
+    await startActiveVideo();
 
-  isTransitioning = false;
-  flushPendingAction();
+    isTransitioning = false;
+    flushPendingAction();
+  }
 }
 
 async function finishPhotoVideoToEndImage() {
@@ -354,6 +382,22 @@ async function handleVideoEnded(sourceVideoEl) {
   const scene = SCENES[currentSceneIndex];
   if (!scene) return;
 
+  if (scene.type === "photo_video_loop") {
+    if (photoVideoPhase === "playing" && scene.endLoopVideo) {
+      isTransitioning = true;
+      photoVideoPhase = "loop";
+      statusText.textContent = `Escena activa: ${scene.label} · Bucle`;
+
+      await prepareVideoOnStandby(scene.endLoopVideo, true);
+      showStandbyVideo();
+      await startActiveVideo();
+
+      isTransitioning = false;
+      flushPendingAction();
+    }
+    return;
+  }
+
   if (scene.type === "photo_video_photo") {
     if (photoVideoPhase === "playing") {
       await finishPhotoVideoToEndImage();
@@ -409,7 +453,13 @@ btnGoLive.addEventListener("click", async () => {
   } catch (_) {}
   if (currentSceneIndex >= 0) {
     const scene = SCENES[currentSceneIndex];
-    if (scene && (scene.type === "video" || scene.type === "sequence" || photoVideoPhase === "playing")) {
+    const isVideoScene =
+      scene &&
+      (scene.type === "video" ||
+        scene.type === "sequence" ||
+        (scene.type === "photo_video_photo" && photoVideoPhase === "playing") ||
+        (scene.type === "photo_video_loop" && (photoVideoPhase === "playing" || photoVideoPhase === "loop")));
+    if (isVideoScene) {
       activeVideo.muted = isMuted;
       activeVideo.play().catch(() => {});
     }

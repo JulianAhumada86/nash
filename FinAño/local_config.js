@@ -6,11 +6,14 @@ export const SCENES = [
     id: "intro",
     label: "Introducción",
     group: "intro",
-    type: "image",
-    src: "videos/intro.jpg",
-    loop: false,
-    freezeAtEnd: true
+    type: "photo_video_loop",
+    startImage: "videos/nash.png",
+    videoSrc: "videos/nashAaulas.mp4",
+    endLoopVideo: "videos/aula.mp4",
+    loop: true,
+    freezeAtEnd: false
   },
+
 
   // 1 · Bichos (Bucle)
   {
