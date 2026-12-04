@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control 1 · Acto</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #151519;
+      --card-active: #ffffff;
+      --fg: #f4f4f5;
+      --fg-active: #09090b;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.12);
+      --loop-tag: rgba(52, 211, 153, 0.16);
+      --loop-fg: #34d399;
+      --noloop-tag: rgba(251, 191, 36, 0.16);
+      --noloop-fg: #fbbf24;
+      --anim-bg: #2563eb;
+      --anim-fg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      max-width: 680px;
+      margin: 0 auto 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topbar h1 { font-size: 17px; font-weight: 600; }
+    .topbar p { font-size: 13px; color: var(--muted); }
+
+    .scene-list {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .scene-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .scene-row { display: flex; align-items: stretch; gap: 8px; }
+
+    .scene-btn {
+      flex: 1;
+      text-align: left;
+      padding: 15px;
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      touch-action: manipulation;
+    }
+
+    .scene-btn.active {
+      background: var(--card-active);
+      color: var(--fg-active);
+      border-color: var(--card-active);
+      font-weight: 600;
+    }
+
+    .scene-label { font-size: 14px; line-height: 1.25; }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill.loop { background: var(--loop-tag); color: var(--loop-fg); }
+    .pill.noloop { background: var(--noloop-tag); color: var(--noloop-fg); }
+    .scene-btn.active .pill { background: rgba(9, 9, 11, 0.14); color: var(--fg-active); }
+
+    .anim-btn {
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--anim-bg);
+      color: var(--anim-fg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Control 1 · Pantalla 1</h1>
+    <p id="conn-status">[canal1] Conectando...</p>
+  </header>
+
+  <main id="scene-buttons" class="scene-list"></main>
+
+  <script>window.CANAL_ACTIVO = "canal1";</script>
+  <script type="module" src="local_remote.js"></script>
+</body>
+</html>

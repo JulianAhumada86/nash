@@ -20,7 +20,7 @@ export const SCENES = [
     type: "image",
     src: "videos/intro.jpg",
     loop: false,
-    freezeAtEnd: false
+    freezeAtEnd: true
   },
 
   // 1 · Bichos (Bucle)
@@ -42,9 +42,10 @@ export const SCENES = [
     type: "photo_video_photo",
     startImage: "videos/comando/0.jpg",
     videoSrc: "videos/comando/rama.mp4",
-    endImage: "videos/comando/1.jpg",
+    endImage: "videos/comando/1.png",
+
     loop: false,
-    freezeAtEnd: false
+    freezeAtEnd: true
   },
 
   // 3 · Duendes (Bucle)
@@ -64,7 +65,7 @@ export const SCENES = [
     label: "gorro",
     group: "noloop",
     type: "photo_video_photo",
-    startImage: "videos/comando/1.jpg",
+    startImage: "videos/comando/1.png",
     videoSrc: "videos/comando/gorro.mp4",
     endImage: "videos/comando/gorro.jpg",
     loop: false,
@@ -102,9 +103,15 @@ export const SCENES = [
     group: "loop",
     type: "sequence",
     items: [
-      "videos/Piratas/Video1.mp4",
       "videos/Piratas/Video2.mp4",
+      "videos/Piratas/Video1.mp4",
+      "videos/Piratas/Video3.mp4",
+      "videos/Piratas/Video1.mp4",
+      "videos/Piratas/Video4.mp4",
       "videos/Piratas/Video1.mp4"
+
+
+
     ],
     loop: true,
     freezeAtEnd: false
@@ -180,5 +187,16 @@ export const SCENES = [
     src: "videos/investigadores.mp4",
     loop: true,
     freezeAtEnd: true
+  },
+  {
+    id: "cmd-investigadores",
+    label: "investigadores/fin",
+    group: "noloop",
+    type: "photo_video_photo",
+    startImage: "videos/comando/fantasma.jpg",
+    videoSrc: "videos/comando/negro.mp4",
+    endImage: "videos/comando/negro.jpg",
+    loop: false,
+    freezeAtEnd: false
   }
 ];

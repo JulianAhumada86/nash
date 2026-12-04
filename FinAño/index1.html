@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantalla 1 · Acto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="stage">
+    <video id="scene-video-a" class="media-layer" playsinline preload="auto"></video>
+    <video id="scene-video-b" class="media-layer" playsinline preload="auto"></video>
+    <img id="scene-image" class="media-layer" alt="" />
+    <div id="fade-overlay" aria-hidden="true"></div>
+  </main>
+
+  <header id="prep-bar">
+    <div class="prep-info">
+      <strong id="status-text">[canal1] Conectando con servidor local...</strong>
+      <span id="cache-text" class="prep-sub">Modo local en RAM</span>
+    </div>
+    <div class="prep-actions">
+      <button id="btn-unmute" type="button">Activar sonido</button>
+      <button id="btn-go-live" class="primary" type="button">Iniciar proyección (Pantalla completa)</button>
+    </div>
+  </header>
+
+  <script>window.CANAL_ACTIVO = "canal1";</script>
+  <script type="module" src="local_app.js"></script>
+</body>
+</html>
